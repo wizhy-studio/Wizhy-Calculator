@@ -35,7 +35,8 @@ import com.example.ui.history.HistoryFoundationScreen
 import com.example.ui.settings.SettingsFoundationScreen
 import com.example.ui.theme.ThemeMode
 import com.example.ui.theme.WizhyTheme
-import com.example.ui.tools.ToolsFoundationScreen
+import com.example.ui.tools.ToolsScreen
+import com.example.ui.tools.ToolsViewModel
 
 /**
  * Adaptive 5-destination navigation shell.
@@ -53,6 +54,7 @@ fun WizhyAppShell(
   val currentDestination = navBackStackEntry?.destination
   val destinations = WizhyDestination.entries
   val calculatorViewModel: CalculatorViewModel = viewModel()
+  val toolsViewModel: ToolsViewModel = viewModel()
 
   fun navigateTo(destination: WizhyDestination) {
     navController.navigate(destination.route) {
@@ -154,7 +156,7 @@ fun WizhyAppShell(
             CalculatorScreen(viewModel = calculatorViewModel)
           }
           composable(WizhyDestination.CONVERT.route) { ConverterFoundationScreen() }
-          composable(WizhyDestination.TOOLS.route) { ToolsFoundationScreen() }
+          composable(WizhyDestination.TOOLS.route) { ToolsScreen(viewModel = toolsViewModel) }
           composable(WizhyDestination.HISTORY.route) { HistoryFoundationScreen() }
           composable(WizhyDestination.SETTINGS.route) {
             SettingsFoundationScreen(

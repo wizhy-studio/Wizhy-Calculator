@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 3 — Scientific Calculator
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 3 scientific engine, expandable keypad, DEG/RAD mode, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 2 — Basic Calculator (implemented & synced)
-- **Next Pending Phase:** Phase 4 — Percentage and Financial Tools
+- **Current Phase:** Phase 4 — Percentage and Financial Tools
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 4 PercentageEngine, FinancialEngine, CurrencyFormatter, ToolsViewModel, ToolsScreen, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 3 — Scientific Calculator (implemented & synced)
+- **Next Pending Phase:** Phase 5 — Unit Converter (13 Categories)
 
 | Phase | Title | Status |
 |---|---|---|
@@ -27,7 +27,8 @@
 | Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 2 | Basic Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 3 | Scientific Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 4 | Percentage and Financial Tools | NOT STARTED |
+| Phase 4 | Percentage and Financial Tools | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -60,9 +61,13 @@
   - `AngleMode` (`DEG` default, `RAD`), trig & inverse trig (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`), `log`, `ln`, `sqrt`, `root(n, x)`, `^`, `x²`, `1/x`, `x!`, `|x|`, `π`, `e`, scientific notation (`E`)
   - Expandable `ScientificKeypad` in `CalculatorScreen` preserving active expression across mode toggles
   - Extended `MathEngineTest.kt` and `CalculatorViewModelTest.kt`
+- **Phase 4:**
+  - `PercentageEngine` (4 modes) and `FinancialEngine` (Discount, Tip, Profit/Loss, Simple Interest, reducing-balance EMI with 0% fallback)
+  - `CurrencyFormatter` with INR (`₹`) default & Indian number grouping
+  - `ToolsViewModel` & `ToolsScreen` with copy and native Android share sheet
+  - `PercentageEngineTest.kt`, `FinancialEngineTest.kt`, and `docs/FINANCIAL_FORMULAS.md`
 
-### Incomplete / Pending (Scheduled Phases 4–10)
-- Phase 4: Percentage tools & 5 financial calculators
+### Incomplete / Pending (Scheduled Phases 5–10)
 - Phase 5: 13-category unit converter engine & UI
 - Phase 6: Room persistent history, memory register, DataStore settings, haptics, copy/share
 - Phase 7–10: Integration polish, landscape layout, QA/regression, signed release AAB/APK, Play Store ASO & publishing kit
@@ -85,8 +90,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`
+- Latest Backup: `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`
   - `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`
   - `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`
   - `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`

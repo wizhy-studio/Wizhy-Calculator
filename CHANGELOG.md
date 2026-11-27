@@ -4,6 +4,40 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 4] — 2026-11-27 — Percentage and Financial Tools
+
+### Summary
+Implemented `PercentageEngine` (4 modes), `FinancialEngine` (Discount, Tip & bill split, Profit/Loss, Simple Interest, reducing-balance EMI with zero-interest fallback), `CurrencyFormatter` (INR `₹` default with Indian number grouping), `ToolsViewModel`, `ToolsScreen` (with Copy & native Share), independent formula unit tests, and `docs/FINANCIAL_FORMULAS.md`.
+
+### Features Added
+- `domain/percentage/PercentageEngine.kt`: X% of Y, X is what % of Y, Percentage Increase, Percentage Decrease.
+- `domain/financial/CurrencyConfig.kt` & `FinancialEngine.kt`: Discount, Tip, Profit/Loss, Simple Interest, EMI, and Indian grouping formatter.
+- `ui/tools/ToolsUiState.kt`, `ToolsViewModel.kt`, `ToolsScreen.kt`: live calculation, validation errors, copy & Android share sheet.
+- Unit tests: `PercentageEngineTest.kt` and `FinancialEngineTest.kt`.
+- Documentation: `docs/FINANCIAL_FORMULAS.md`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`.
+
+### Features Changed
+- Replaced `ToolsFoundationScreen` with `ToolsScreen` in `WizhyNavHost.kt` and hoisted `ToolsViewModel`.
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 4 synchronization).
+
+---
+
 ## [Phase 3] — 2026-11-27 — Scientific Calculator
 
 ### Summary
