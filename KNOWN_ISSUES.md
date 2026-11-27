@@ -18,7 +18,7 @@
 
 ## Known Limitations / Pending Implementation (Expected at Phase 0)
 
-1. **Phase 6 History & Convenience Implemented; Integration Polish & QA Pending:** All core V1 modules (Design System, 5-tab navigation, Basic & Scientific Calculator, Percentage & Financial Tools, 13-category Unit Converter, Room History, Memory, DataStore Settings) are implemented, while Phase 7 integration/polish and Phase 8 QA are pending.
+1. **Phase 7 Integration & Polish Implemented; QA & Release Pending:** All V1 modules are integrated across all 5 tabs, while Phase 8 functional QA/regression and Phase 9 release build verification are pending.
 3. **Provisional Application ID:** `applicationId` has been set to `in.wizhy.calculator` per Section 1.1; confirm before final Play Store release in Phase 9.
 4. **Google Services Gradle Plugin Present:** `alias(libs.plugins.google.services)` remains declared in Gradle with `googleServices.missing.passthrough=true` as part of the host template, while all Firebase runtime dependencies have been commented out. Full plugin/release audit will be finalized in Phase 9.
 5. **Robolectric Runtime Artifact Fetch (HTTP 429):** During `gradle :app:testDebugUnitTest`, `ExampleRobolectricTest` failed to download `org.robolectric:android-all-instrumented:16-robolectric-13921718-i7.jar` from Maven Central due to an external HTTP `429 Too Many Requests` response. Pure JVM JUnit tests (`ExampleUnitTest`) execute and pass offline.

@@ -4,6 +4,38 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 7] — 2026-11-27 — Integration and UI Polish
+
+### Summary
+Completed cross-module integration by wiring `HistoryRepository` and `PreferencesRepository` into `ConverterViewModel` and `ToolsViewModel`, adding "Save to history" actions in `ConverterScreen` and `ToolsScreen`, adding the display-only Financial Currency selector (`INR`, `USD`, `EUR`, `GBP`) to `SettingsScreen`, and adding accessibility `heading()` semantics to `WizhyScreenHeader`.
+
+### Features Added
+- Save-to-history (`BookmarkAdd`) in `ConverterScreen` and `ToolsScreen`.
+- Financial Display Currency selector in `SettingsScreen` & `SettingsViewModel`.
+- Accessibility `heading()` semantics in `WizhyScreenHeader.kt`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-20_b4_phase7_integration_polish/`.
+
+### Features Changed
+- Updated `ConverterViewModel`, `ConverterUiState`, `ToolsViewModel`, `ToolsUiState`, and `WizhyNavHost.kt` to share `HistoryRepository` and `PreferencesRepository` across all modules.
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 7 synchronization).
+
+---
+
 ## [Phase 6] — 2026-11-27 — History and Convenience
 
 ### Summary

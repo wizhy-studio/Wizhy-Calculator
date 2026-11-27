@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 6 — History and Convenience
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 6 Room history, DataStore preferences, memory register, haptics, HistoryScreen, SettingsScreen, and unit tests implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 5 — Unit Converter (13 Categories) (implemented & synced)
-- **Next Pending Phase:** Phase 7 — Integration and UI Polish
+- **Current Phase:** Phase 7 — Integration and UI Polish
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 7 cross-module History/Preferences integration, currency setting, and accessibility polish implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 6 — History and Convenience (implemented & synced)
+- **Next Pending Phase:** Phase 8 — Functional QA and Regression
 
 | Phase | Title | Status |
 |---|---|---|
@@ -30,7 +30,8 @@
 | Phase 4 | Percentage and Financial Tools | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 5 | Unit Converter (13 Categories) | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 6 | History and Convenience | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 7 | Integration and UI Polish | NOT STARTED |
+| Phase 7 | Integration and UI Polish | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 8 | Functional QA and Regression | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -79,9 +80,13 @@
   - Memory functions (`MC`, `MR`, `M+`, `M−`, `MS`) + indicator & haptic feedback in `CalculatorScreen`
   - `HistoryScreen` (filter, reuse, copy, share, delete, clear all with confirmation, empty state) & `SettingsScreen`
   - `CalculatorMemoryAndPreferencesTest.kt`
+- **Phase 7:**
+  - Wired `HistoryRepository` & `PreferencesRepository` into `ConverterViewModel` and `ToolsViewModel`
+  - Added "Save to history" (`BookmarkAdd`) actions in `ConverterScreen` & `ToolsScreen`
+  - Added display-only Financial Currency selector (`INR`, `USD`, `EUR`, `GBP`) in `SettingsScreen`
+  - Added TalkBack `heading()` semantics on `WizhyScreenHeader`
 
-### Incomplete / Pending (Scheduled Phases 7–10)
-- Phase 7–10: Integration polish, landscape layout, QA/regression, signed release AAB/APK, Play Store ASO & publishing kit
+### Incomplete / Pending (Scheduled Phases 8–10)
 
 ---
 
@@ -101,8 +106,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`
+- Latest Backup: `backups/backup_27_November_2026_22-20_b4_phase7_integration_polish/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`
   - `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`
   - `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`
   - `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`

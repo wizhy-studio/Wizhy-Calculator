@@ -1,6 +1,11 @@
 package com.example.ui.tools
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.example.data.local.CalculationType
+import com.example.data.preferences.PreferencesRepository
+import com.example.data.repository.HistoryRepository
 import com.example.domain.financial.DurationUnit
 import com.example.domain.financial.FinancialEngine
 import com.example.domain.financial.FinancialResult
@@ -11,11 +16,27 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
-class ToolsViewModel : ViewModel() {
+class ToolsViewModel(
+  private val historyRepository: HistoryRepository? = null,
+  private val preferencesRepository: PreferencesRepository? = null,
+) : ViewModel() {
   private val _uiState = MutableStateFlow(recalculate(ToolsUiState()))
   val uiState: StateFlow<ToolsUiState> = _uiState.asStateFlow()
+
+  init {
+    preferencesRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.preferences.collect { prefs ->
+          _uiState.update { state ->
+            recalculate(state.copy(currency = prefs.currency))
+          }
+        }
+      }
+    }
+  }
 
   fun selectTab(tab: ToolTab) {
     _uiState.update { recalculate(it.copy(selectedTab = tab)) }
@@ -67,6 +88,29 @@ class ToolsViewModel : ViewModel() {
         it.copy(emiPrincipal = principal, emiRate = rate, emiTenure = tenure, emiUnit = unit),
       )
     }
+  }
+
+  fun saveToHistory(): Boolean {
+    val state = _uiState.value
+    if (state.errorMessage != null || state.summaryText.isBlank() || state.resultLines.isEmpty()) {
+      return false
+    }
+    val type =
+      if (state.selectedTab == ToolTab.PERCENTAGE) CalculationType.PERCENTAGE
+      else CalculationType.FINANCIAL
+    val highlight = state.resultLines.firstOrNull { it.isHighlight }?.value ?: state.summaryText
+    historyRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.record(
+          type = type,
+          expression = "${state.selectedTab.label}: ${state.summaryText}",
+          result = highlight,
+          metadata = state.currency.code,
+        )
+      }
+      return true
+    }
+    return false
   }
 
   private fun parseBD(raw: String): BigDecimal? = raw.trim().toBigDecimalOrNull()
@@ -221,5 +265,18 @@ class ToolsViewModel : ViewModel() {
         }
       }
     }
+  }
+
+  companion object {
+    fun provideFactory(
+      historyRepository: HistoryRepository,
+      preferencesRepository: PreferencesRepository,
+    ): ViewModelProvider.Factory =
+      object : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+          return ToolsViewModel(historyRepository, preferencesRepository) as T
+        }
+      }
   }
 }

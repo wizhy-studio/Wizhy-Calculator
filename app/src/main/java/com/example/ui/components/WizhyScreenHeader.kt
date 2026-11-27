@@ -10,6 +10,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.example.ui.theme.WizhyDimens
 
 @Composable
@@ -28,6 +30,7 @@ fun WizhyScreenHeader(
         text = title,
         style = MaterialTheme.typography.headlineMedium,
         color = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.semantics { heading() },
       )
       if (!subtitle.isNullOrBlank()) {
         Spacer(modifier = Modifier.height(WizhyDimens.SpaceXs))

@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.BuildConfig
+import com.example.domain.financial.CurrencyOption
 import com.example.domain.math.AngleMode
 import com.example.ui.components.WizhyGlassCard
 import com.example.ui.components.WizhyScreenHeader
@@ -132,6 +133,35 @@ fun SettingsScreen(
               selected = prefs.defaultAngleMode == mode,
               onClick = { viewModel.setDefaultAngleMode(mode) },
               label = { Text(mode.label) },
+              colors =
+                FilterChipDefaults.filterChipColors(
+                  selectedContainerColor = MaterialTheme.colorScheme.primary,
+                  selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+            )
+          }
+        }
+      }
+
+      // Financial Display Currency
+      WizhyGlassCard(modifier = Modifier.fillMaxWidth()) {
+        Text("Financial Display Currency", style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.height(WizhyDimens.SpaceXs))
+        Text(
+          text = "Display & grouping format only (offline V1; no live FX).",
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(WizhyDimens.SpaceSm))
+        Row(
+          modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+          horizontalArrangement = Arrangement.spacedBy(WizhyDimens.SpaceXs),
+        ) {
+          CurrencyOption.entries.forEach { currency ->
+            FilterChip(
+              selected = prefs.currency == currency,
+              onClick = { viewModel.setCurrency(currency) },
+              label = { Text("${currency.code} (${currency.symbol})") },
               colors =
                 FilterChipDefaults.filterChipColors(
                   selectedContainerColor = MaterialTheme.colorScheme.primary,

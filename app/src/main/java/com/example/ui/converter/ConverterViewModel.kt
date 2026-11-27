@@ -1,6 +1,11 @@
 package com.example.ui.converter
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.example.data.local.CalculationType
+import com.example.data.preferences.PreferencesRepository
+import com.example.data.repository.HistoryRepository
 import com.example.domain.converter.ConversionResult
 import com.example.domain.converter.UnitCategory
 import com.example.domain.converter.UnitConverterEngine
@@ -9,10 +14,26 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class ConverterViewModel : ViewModel() {
+class ConverterViewModel(
+  private val historyRepository: HistoryRepository? = null,
+  private val preferencesRepository: PreferencesRepository? = null,
+) : ViewModel() {
   private val _uiState = MutableStateFlow(recalculate(ConverterUiState()))
   val uiState: StateFlow<ConverterUiState> = _uiState.asStateFlow()
+
+  init {
+    preferencesRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.preferences.collect { prefs ->
+          _uiState.update { state ->
+            recalculate(state.copy(thousandsSeparators = prefs.thousandsSeparators))
+          }
+        }
+      }
+    }
+  }
 
   fun selectCategory(category: UnitCategory) {
     val units = UnitConverterEngine.unitsFor(category)
@@ -56,6 +77,23 @@ class ConverterViewModel : ViewModel() {
     _uiState.update { recalculate(it.copy(precision = precision)) }
   }
 
+  fun saveToHistory(): Boolean {
+    val state = _uiState.value
+    if (state.errorMessage != null || state.summaryText.isBlank()) return false
+    historyRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.record(
+          type = CalculationType.CONVERTER,
+          expression = "${state.inputText.trim()} ${state.sourceUnit.symbol} → ${state.targetUnit.symbol}",
+          result = "${state.resultText} ${state.targetUnit.symbol}",
+          metadata = state.category.displayName,
+        )
+      }
+      return true
+    }
+    return false
+  }
+
   private fun recalculate(state: ConverterUiState): ConverterUiState {
     val trimmed = state.inputText.trim()
     if (trimmed.isEmpty()) {
@@ -72,6 +110,7 @@ class ConverterViewModel : ViewModel() {
           from = state.sourceUnit,
           to = state.targetUnit,
           precision = state.precision,
+          useGrouping = state.thousandsSeparators,
         )
     ) {
       is ConversionResult.Success ->
@@ -87,5 +126,18 @@ class ConverterViewModel : ViewModel() {
           errorMessage = res.message,
         )
     }
+  }
+
+  companion object {
+    fun provideFactory(
+      historyRepository: HistoryRepository,
+      preferencesRepository: PreferencesRepository,
+    ): ViewModelProvider.Factory =
+      object : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+          return ConverterViewModel(historyRepository, preferencesRepository) as T
+        }
+      }
   }
 }

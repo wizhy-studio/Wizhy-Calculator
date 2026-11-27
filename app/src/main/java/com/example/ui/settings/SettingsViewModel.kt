@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.preferences.PreferencesRepository
 import com.example.data.preferences.UserPreferences
 import com.example.data.repository.HistoryRepository
+import com.example.domain.financial.CurrencyOption
 import com.example.domain.math.AngleMode
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.SharingStarted
@@ -42,6 +43,10 @@ class SettingsViewModel(
 
   fun setThousandsSeparators(enabled: Boolean) {
     viewModelScope.launch { preferencesRepository.setThousandsSeparators(enabled) }
+  }
+
+  fun setCurrency(currency: CurrencyOption) {
+    viewModelScope.launch { preferencesRepository.setCurrency(currency) }
   }
 
   fun clearHistory() {

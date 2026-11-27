@@ -64,8 +64,22 @@ fun WizhyAppShell(
           preferencesRepository = appContainer.preferencesRepository,
         ),
     )
-  val converterViewModel: ConverterViewModel = viewModel()
-  val toolsViewModel: ToolsViewModel = viewModel()
+  val converterViewModel: ConverterViewModel =
+    viewModel(
+      factory =
+        ConverterViewModel.provideFactory(
+          historyRepository = appContainer.historyRepository,
+          preferencesRepository = appContainer.preferencesRepository,
+        ),
+    )
+  val toolsViewModel: ToolsViewModel =
+    viewModel(
+      factory =
+        ToolsViewModel.provideFactory(
+          historyRepository = appContainer.historyRepository,
+          preferencesRepository = appContainer.preferencesRepository,
+        ),
+    )
   val historyViewModel: HistoryViewModel =
     viewModel(factory = HistoryViewModel.provideFactory(appContainer.historyRepository))
   val settingsViewModel: SettingsViewModel =

@@ -25,6 +25,7 @@ data class ToolResultLine(
 data class ToolsUiState(
   val selectedTab: ToolTab = ToolTab.PERCENTAGE,
   val currency: CurrencyOption = CurrencyOption.INR,
+  val thousandsSeparators: Boolean = true,
   // Percentage
   val percentageMode: PercentageMode = PercentageMode.PERCENT_OF,
   val pctInputA: String = "20",

@@ -13,6 +13,7 @@ data class ConverterUiState(
   val targetUnit: UnitDef = UnitConverterEngine.unitsFor(UnitCategory.LENGTH)[2], // m
   val inputText: String = "1",
   val precision: Int? = null, // null = Automatic
+  val thousandsSeparators: Boolean = false,
   val resultText: String = "1000",
   val summaryText: String = "1 km = 1000 m",
   val errorMessage: String? = null,

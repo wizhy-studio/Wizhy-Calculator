@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.FilterChip
@@ -268,6 +269,22 @@ fun ToolsScreen(
               color = MaterialTheme.colorScheme.primary,
             )
             Row {
+              IconButton(
+                onClick = {
+                  if (viewModel.saveToHistory()) {
+                    scope.launch {
+                      snackbarHostState.currentSnackbarData?.dismiss()
+                      snackbarHostState.showSnackbar("Saved to history")
+                    }
+                  }
+                },
+              ) {
+                Icon(
+                  imageVector = Icons.Outlined.BookmarkAdd,
+                  contentDescription = "Save to history",
+                  tint = MaterialTheme.colorScheme.primary,
+                )
+              }
               IconButton(onClick = ::copySummary) {
                 Icon(
                   imageVector = Icons.Outlined.ContentCopy,
