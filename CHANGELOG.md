@@ -4,6 +4,40 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 2] — 2026-11-27 — Basic Calculator
+
+### Summary
+Implemented the pure-Kotlin deterministic Basic Calculator expression engine (`BigDecimal` with `MathContext.DECIMAL128`), formatter, `CalculatorViewModel` (hoisted in `WizhyAppShell` to preserve state across tabs), responsive `CalculatorScreen` UI (portrait & landscape), copy-to-clipboard with Snackbar feedback, and unit tests.
+
+### Features Added
+- `domain/math/EvalResult.kt`, `NumberFormatter.kt`, `MathEngine.kt`: recursive-descent parser supporting `+`, `−`, `×`, `÷`, `( )`, unary operators, decimals, implicit multiplication, and consistent percentage semantics (`100 + 10% = 110`, `100 − 10% = 90`, `100 × 10% = 10`, `100 ÷ 10% = 1000`).
+- `ui/calculator/CalculatorUiState.kt` & `CalculatorViewModel.kt`: input validation, multiple-decimal prevention, sign toggle `±`, backspace, `AC`, live preview, and controlled error handling.
+- `ui/calculator/CalculatorScreen.kt`: `WizhyGlassCard` display + solid `CalculatorKeyButton` keypad + copy result action.
+- Unit tests: `MathEngineTest.kt` and `CalculatorViewModelTest.kt`.
+- Documentation: `docs/CALCULATION_ENGINE.md`.
+- Pre-modification backup under `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`.
+
+### Features Changed
+- Replaced `CalculatorFoundationScreen` with `CalculatorScreen` in `WizhyNavHost.kt` and hoisted `CalculatorViewModel` at shell level.
+- Updated `README.md`, `KNOWN_ISSUES.md`, and `docs/EXECUTION_STATE.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 2 synchronization).
+
+---
+
 ## [Phase 1] — 2026-11-27 — Design System and Application Foundation
 
 ### Summary

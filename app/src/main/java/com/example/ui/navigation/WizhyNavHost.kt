@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -27,7 +28,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.ui.calculator.CalculatorFoundationScreen
+import com.example.ui.calculator.CalculatorScreen
+import com.example.ui.calculator.CalculatorViewModel
 import com.example.ui.converter.ConverterFoundationScreen
 import com.example.ui.history.HistoryFoundationScreen
 import com.example.ui.settings.SettingsFoundationScreen
@@ -50,6 +52,7 @@ fun WizhyAppShell(
   val navBackStackEntry by navController.currentBackStackEntryAsState()
   val currentDestination = navBackStackEntry?.destination
   val destinations = WizhyDestination.entries
+  val calculatorViewModel: CalculatorViewModel = viewModel()
 
   fun navigateTo(destination: WizhyDestination) {
     navController.navigate(destination.route) {
@@ -147,7 +150,9 @@ fun WizhyAppShell(
           startDestination = WizhyDestination.CALCULATE.route,
           modifier = Modifier.weight(1f).fillMaxHeight(),
         ) {
-          composable(WizhyDestination.CALCULATE.route) { CalculatorFoundationScreen() }
+          composable(WizhyDestination.CALCULATE.route) {
+            CalculatorScreen(viewModel = calculatorViewModel)
+          }
           composable(WizhyDestination.CONVERT.route) { ConverterFoundationScreen() }
           composable(WizhyDestination.TOOLS.route) { ToolsFoundationScreen() }
           composable(WizhyDestination.HISTORY.route) { HistoryFoundationScreen() }

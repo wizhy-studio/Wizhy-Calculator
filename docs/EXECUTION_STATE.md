@@ -16,16 +16,16 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 1 — Design System and Application Foundation
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 1 code, resources, tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 0 — Project Audit and Foundation (`COMPLETED`)
-- **Next Pending Phase:** Phase 2 — Basic Calculator
+- **Current Phase:** Phase 2 — Basic Calculator
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 2 engine, ViewModel, UI, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 1 — Design System and Application Foundation (implemented & synced)
+- **Next Pending Phase:** Phase 3 — Scientific Calculator
 
 | Phase | Title | Status |
 |---|---|---|
 | Phase 0 | Project Audit and Foundation | COMPLETED |
-| Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented; Local Build/Test Toolchain Unavailable) |
-| Phase 2 | Basic Calculator | NOT STARTED |
+| Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 2 | Basic Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 3 | Scientific Calculator | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
@@ -48,10 +48,15 @@
   - Reusable components: `WizhyGlassCard`, `CalculatorKeyButton`, `EmptyStateView`, `WizhyScreenHeader`
   - Adaptive 5-tab navigation shell (`WizhyDestination`, `WizhyAppShell` with Bottom `NavigationBar` / `NavigationRail` and state preservation)
   - Adaptive blue & white calculator launcher icon (`ic_launcher_background.xml`, `ic_launcher_foreground.xml`) and `Theme.WizhyCalculator`
-  - Foundation screens for Calculate, Convert, Tools, History, and Settings (with working Light/Dark/System switcher)
+  - Foundation screens for Convert, Tools, History, and Settings (with working Light/Dark/System switcher)
+- **Phase 2:**
+  - Pure-Kotlin deterministic `MathEngine` (`BigDecimal` / `DECIMAL128`), `EvalResult`, and `NumberFormatter`
+  - Consistent percentage semantics (`100 + 10% = 110`, `100 − 10% = 90`, `100 × 10% = 10`, `100 ÷ 10% = 1000`)
+  - `CalculatorViewModel` hoisted in `WizhyAppShell` (preserving active calculation across tab switches)
+  - `CalculatorScreen` with live expression preview, solid 5×4 keypad, `( )`, `±`, `%`, `AC`, `⌫`, `=`, copy-to-clipboard with Snackbar, and landscape support
+  - Unit tests (`MathEngineTest.kt`, `CalculatorViewModelTest.kt`) and `docs/CALCULATION_ENGINE.md`
 
-### Incomplete / Pending (Scheduled Phases 2–10)
-- Phase 2: Basic calculator engine & UI
+### Incomplete / Pending (Scheduled Phases 3–10)
 - Phase 3: Expandable scientific calculator engine & UI
 - Phase 4: Percentage tools & 5 financial calculators
 - Phase 5: 13-category unit converter engine & UI
@@ -76,8 +81,10 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`
-- Prior Backup: `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`
+- Latest Backup: `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`
+- Prior Backups:
+  - `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`
+  - `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`
 
 ---
 
