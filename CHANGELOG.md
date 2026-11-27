@@ -4,6 +4,42 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 10] — 2026-11-27 — Google Play Store ASO and Publishing Readiness
+
+### Summary
+Completed Google Play Store policy research (target API 36, closed testing rules, asset specifications), ASO keyword research, store listing copy, privacy policy draft & Data Safety inventory, Play Console declarations checklist, generated the 512×512 Play Store icon and 1024×500 feature graphic, and prepared the step-by-step Play Store release checklist.
+
+### Features Added
+- `docs/PLAY_STORE_ASO_RESEARCH.md`
+- `docs/PLAY_STORE_LISTING.md`
+- `docs/PLAY_STORE_ASSETS.md`
+- `docs/PRIVACY_AND_DATA_SAFETY.md`
+- `docs/PLAY_CONSOLE_DECLARATIONS.md`
+- `docs/PLAY_STORE_RELEASE_CHECKLIST.md`
+- `play-store-assets/wizhy_play_icon_512.png` (512×512 RGB PNG, 3,297 bytes)
+- `play-store-assets/wizhy_feature_graphic_1024x500.png` (1024×500 RGB PNG, 28,579 bytes)
+
+### Features Changed
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Verified asset dimensions, RGB no-alpha format, and file sizes via Python Pillow.
+- Local Gradle build & unit tests remain pending Android SDK 36 & Gradle 9.3.1 setup.
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK, Gradle toolchain, and upload keystore).
+
+### Known Limitations
+- Real-app screenshots (`1080×1920`) must be captured from the built APK; hosted HTTPS Privacy Policy URL and Play Console submission require user action.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 10 synchronization).
+
+---
+
 ## [Phase 9] — 2026-11-27 — Security, Performance and Release Build
 
 ### Summary

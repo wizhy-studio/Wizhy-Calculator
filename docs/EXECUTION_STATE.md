@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 9 — Security, Performance and Release Build
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 9 security/privacy/plugin audit, R8 release minification, `.gitignore` hardening, `RELEASE_CHECKLIST.md`, and `docs/BUILD_GUIDE.md` complete; signed AAB/APK generation blocked locally by missing Android SDK 36, Gradle 9.3.1, and upload keystore)
-- **Last Completed Phase:** Phase 8 — Functional QA and Regression (implemented & synced)
-- **Next Pending Phase:** Phase 10 — Google Play Store ASO and Publishing Readiness
+- **Current Phase:** Phase 10 — Google Play Store ASO and Publishing Readiness
+- **Current Phase Status:** `NEEDS REVIEW` (All Phase 0–10 code, engines, UI, tests, Play Store ASO/listing/privacy/declarations docs, and Play Store icon + feature graphic are complete & synced to GitHub; runtime Gradle test/AAB build, real-app screenshots, and Play Console user inputs/submission remain pending)
+- **Last Completed Phase:** Phase 9 — Security, Performance and Release Build (audit & docs synced)
+- **Next Pending Phase:** None (V1 Roadmap Phases 0–10 complete; awaiting local SDK 36 build/test verification & user Play Console submission)
 
 | Phase | Title | Status |
 |---|---|---|
@@ -33,7 +33,7 @@
 | Phase 7 | Integration and UI Polish | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 8 | Functional QA and Regression | NEEDS REVIEW (Independent Review & Fixes Synced; Runtime Tests Pending Toolchain) |
 | Phase 9 | Security, Performance and Release Build | NEEDS REVIEW (Audit, R8, Docs Synced; AAB/APK Build Pending Toolchain & Keystore) |
-| Phase 10 | Google Play Store ASO and Publishing Readiness | NOT STARTED |
+| Phase 10 | Google Play Store ASO and Publishing Readiness | NEEDS REVIEW (ASO, Listing, Privacy, Icon & Feature Graphic Ready; Screenshots & User Inputs Pending) |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -96,8 +96,15 @@
   - Enabled R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) with Room/stack-trace ProGuard rules
   - Hardened `.gitignore` (`*.jks`, `*.keystore`, `*.bak`, `backups/`, `Archive/`)
   - Created `RELEASE_CHECKLIST.md` and `docs/BUILD_GUIDE.md`
+- **Phase 10:**
+  - Verified Google Play API 36 target policy, asset specs, and closed-testing rules
+  - Created `docs/PLAY_STORE_ASO_RESEARCH.md`, `docs/PLAY_STORE_LISTING.md`, `docs/PLAY_STORE_ASSETS.md`, `docs/PRIVACY_AND_DATA_SAFETY.md`, `docs/PLAY_CONSOLE_DECLARATIONS.md`, and `docs/PLAY_STORE_RELEASE_CHECKLIST.md`
+  - Generated `play-store-assets/wizhy_play_icon_512.png` (512×512) and `play-store-assets/wizhy_feature_graphic_1024x500.png` (1024×500)
 
-### Incomplete / Pending (Scheduled Phase 10 + Toolchain Verification)
+### Incomplete / Pending (User & Local Toolchain Actions)
+- Run `:app:testDebugUnitTest`, `:app:assembleRelease`, and `:app:bundleRelease` with Android SDK 36 + Gradle 9.3.1 + upload keystore
+- Capture 7 real-app screenshots from running APK
+- Host Privacy Policy on HTTPS and complete Play Console submission
 
 ---
 
@@ -139,8 +146,8 @@
 ---
 
 ## Google Play Readiness Status
-- **Development Complete:** NOT READY
-- **Play Store Assets Ready:** NOT READY
-- **Play Console Declarations Ready:** NOT READY
-- **Submission Ready:** NOT READY
+- **Development Complete:** IMPLEMENTED (Runtime Build/Test Pending Toolchain)
+- **Play Store Assets Ready:** PARTIAL (Icon & Feature Graphic READY; Real-App Screenshots Pending APK Build)
+- **Play Console Declarations Ready:** READY (Awaiting User Input for Hosted Privacy URL, Support Contact, IARC & Age Group)
+- **Submission Ready:** NOT READY (Pending AAB Build, Screenshots, and Hosted Privacy URL)
 - **Submitted / Approved / Published:** NOT STARTED
