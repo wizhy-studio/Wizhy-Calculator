@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 4 — Percentage and Financial Tools
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 4 PercentageEngine, FinancialEngine, CurrencyFormatter, ToolsViewModel, ToolsScreen, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 3 — Scientific Calculator (implemented & synced)
-- **Next Pending Phase:** Phase 5 — Unit Converter (13 Categories)
+- **Current Phase:** Phase 5 — Unit Converter (13 Categories)
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 5 13-category UnitConverterEngine, ConverterViewModel, ConverterScreen with search/swap/precision/copy/share, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 4 — Percentage and Financial Tools (implemented & synced)
+- **Next Pending Phase:** Phase 6 — History and Convenience
 
 | Phase | Title | Status |
 |---|---|---|
@@ -28,7 +28,8 @@
 | Phase 2 | Basic Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 3 | Scientific Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 4 | Percentage and Financial Tools | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
+| Phase 5 | Unit Converter (13 Categories) | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 6 | History and Convenience | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -66,9 +67,12 @@
   - `CurrencyFormatter` with INR (`₹`) default & Indian number grouping
   - `ToolsViewModel` & `ToolsScreen` with copy and native Android share sheet
   - `PercentageEngineTest.kt`, `FinancialEngineTest.kt`, and `docs/FINANCIAL_FORMULAS.md`
+- **Phase 5:**
+  - `UnitCategory` & `UnitConverterEngine` covering all 13 approved categories (including SI vs IEC Data Storage, thermochemical calorie, mechanical horsepower, affine Temperature, and reciprocal Fuel Economy)
+  - `ConverterViewModel` & `ConverterScreen` with unit search dialog, swap, precision selector, clear, copy, and native share
+  - `UnitConverterEngineTest.kt` and `docs/UNIT_CONVERSION_REFERENCE.md`
 
-### Incomplete / Pending (Scheduled Phases 5–10)
-- Phase 5: 13-category unit converter engine & UI
+### Incomplete / Pending (Scheduled Phases 6–10)
 - Phase 6: Room persistent history, memory register, DataStore settings, haptics, copy/share
 - Phase 7–10: Integration polish, landscape layout, QA/regression, signed release AAB/APK, Play Store ASO & publishing kit
 
@@ -90,8 +94,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`
+- Latest Backup: `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`
   - `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`
   - `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`
   - `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`

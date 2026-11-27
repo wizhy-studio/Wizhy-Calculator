@@ -4,6 +4,39 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 5] — 2026-11-27 — Unit Converter (13 Categories)
+
+### Summary
+Implemented `UnitConverterEngine` covering all 13 approved categories, `ConverterViewModel` (hoisted in `WizhyAppShell`), `ConverterScreen` with category chips, searchable unit picker, swap, precision selector, clear, copy, and share, plus unit tests for all 13 categories and `docs/UNIT_CONVERSION_REFERENCE.md`.
+
+### Features Added
+- `domain/converter/UnitCategory.kt` & `UnitConverterEngine.kt`: Length, Weight/Mass, Temperature, Area, Volume, Speed, Time, Data Storage (SI vs IEC), Energy (thermochemical calorie), Pressure, Power (mechanical hp), Angle, and Fuel Economy (reciprocal + US MPG).
+- `ui/converter/ConverterUiState.kt`, `ConverterViewModel.kt`, `ConverterScreen.kt`.
+- Unit tests: `UnitConverterEngineTest.kt` covering all 13 categories, reverse conversions, and Section 11.28 QA cases.
+- Documentation: `docs/UNIT_CONVERSION_REFERENCE.md`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`.
+
+### Features Changed
+- Replaced `ConverterFoundationScreen` with `ConverterScreen` in `WizhyNavHost.kt` and hoisted `ConverterViewModel`.
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 5 synchronization).
+
+---
+
 ## [Phase 4] — 2026-11-27 — Percentage and Financial Tools
 
 ### Summary

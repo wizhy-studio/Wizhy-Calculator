@@ -30,7 +30,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.ui.calculator.CalculatorScreen
 import com.example.ui.calculator.CalculatorViewModel
-import com.example.ui.converter.ConverterFoundationScreen
+import com.example.ui.converter.ConverterScreen
+import com.example.ui.converter.ConverterViewModel
 import com.example.ui.history.HistoryFoundationScreen
 import com.example.ui.settings.SettingsFoundationScreen
 import com.example.ui.theme.ThemeMode
@@ -54,6 +55,7 @@ fun WizhyAppShell(
   val currentDestination = navBackStackEntry?.destination
   val destinations = WizhyDestination.entries
   val calculatorViewModel: CalculatorViewModel = viewModel()
+  val converterViewModel: ConverterViewModel = viewModel()
   val toolsViewModel: ToolsViewModel = viewModel()
 
   fun navigateTo(destination: WizhyDestination) {
@@ -155,7 +157,9 @@ fun WizhyAppShell(
           composable(WizhyDestination.CALCULATE.route) {
             CalculatorScreen(viewModel = calculatorViewModel)
           }
-          composable(WizhyDestination.CONVERT.route) { ConverterFoundationScreen() }
+          composable(WizhyDestination.CONVERT.route) {
+            ConverterScreen(viewModel = converterViewModel)
+          }
           composable(WizhyDestination.TOOLS.route) { ToolsScreen(viewModel = toolsViewModel) }
           composable(WizhyDestination.HISTORY.route) { HistoryFoundationScreen() }
           composable(WizhyDestination.SETTINGS.route) {
