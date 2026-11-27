@@ -78,5 +78,15 @@ class FinancialEngineTest {
     val loss = FinancialEngine.calculateProfitLoss(BigDecimal("500"), BigDecimal("400")) as FinancialResult.Success
     assertFalse(loss.data.isProfit)
     assertEquals("20%", loss.data.formattedPercentage)
+
+    // Regression: extreme EMI tenure/rate returns controlled Error instead of throwing
+    val extremeEmi =
+      FinancialEngine.calculateEmi(
+        BigDecimal("100000"),
+        BigDecimal("50"),
+        tenure = 1000,
+        unit = DurationUnit.YEARS,
+      )
+    assertTrue(extremeEmi is FinancialResult.Error)
   }
 }

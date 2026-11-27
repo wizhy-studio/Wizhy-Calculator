@@ -145,9 +145,25 @@ fun ConverterScreen(
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         trailingIcon = {
-          if (state.inputText.isNotEmpty()) {
-            IconButton(onClick = viewModel::clearInput) {
-              Icon(Icons.Outlined.Clear, contentDescription = "Clear input")
+          Row {
+            if (state.category == UnitCategory.TEMPERATURE) {
+              TextButton(
+                onClick = {
+                  val cur = state.inputText
+                  val toggled =
+                    if (cur.startsWith("-")) cur.drop(1)
+                    else if (cur.isEmpty()) "-"
+                    else "-$cur"
+                  viewModel.updateInput(toggled)
+                },
+              ) {
+                Text("±", style = MaterialTheme.typography.titleMedium)
+              }
+            }
+            if (state.inputText.isNotEmpty()) {
+              IconButton(onClick = viewModel::clearInput) {
+                Icon(Icons.Outlined.Clear, contentDescription = "Clear input")
+              }
             }
           }
         },

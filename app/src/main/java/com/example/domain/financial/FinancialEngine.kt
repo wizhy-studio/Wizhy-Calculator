@@ -216,7 +216,13 @@ object FinancialEngine {
     } else {
       val r = annualRate.toDouble() / 12.0 / 100.0
       val factor = (1.0 + r).pow(months)
+      if (factor.isNaN() || factor.isInfinite() || factor == 1.0) {
+        return FinancialResult.Error("Loan tenure or interest rate is out of range")
+      }
       val emiDouble = loanAmount.toDouble() * r * factor / (factor - 1.0)
+      if (emiDouble.isNaN() || emiDouble.isInfinite()) {
+        return FinancialResult.Error("Loan calculation result is out of range")
+      }
       emi = BigDecimal.valueOf(emiDouble)
       totalRepayment = emi.multiply(n, MC)
       totalInterest = totalRepayment.subtract(loanAmount, MC)

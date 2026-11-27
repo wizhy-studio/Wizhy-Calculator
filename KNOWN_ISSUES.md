@@ -18,7 +18,7 @@
 
 ## Known Limitations / Pending Implementation (Expected at Phase 0)
 
-1. **Phase 7 Integration & Polish Implemented; QA & Release Pending:** All V1 modules are integrated across all 5 tabs, while Phase 8 functional QA/regression and Phase 9 release build verification are pending.
+1. **Phase 8 QA Review Complete; Runtime Verification Pending Toolchain:** Independent static QA review is complete (`docs/QA_REPORT.md`) and 5 defects were fixed, while runtime Gradle/unit test execution awaits Android SDK API 36 & Gradle setup.
 3. **Provisional Application ID:** `applicationId` has been set to `in.wizhy.calculator` per Section 1.1; confirm before final Play Store release in Phase 9.
 4. **Google Services Gradle Plugin Present:** `alias(libs.plugins.google.services)` remains declared in Gradle with `googleServices.missing.passthrough=true` as part of the host template, while all Firebase runtime dependencies have been commented out. Full plugin/release audit will be finalized in Phase 9.
 5. **Robolectric Runtime Artifact Fetch (HTTP 429):** During `gradle :app:testDebugUnitTest`, `ExampleRobolectricTest` failed to download `org.robolectric:android-all-instrumented:16-robolectric-13921718-i7.jar` from Maven Central due to an external HTTP `429 Too Many Requests` response. Pure JVM JUnit tests (`ExampleUnitTest`) execute and pass offline.

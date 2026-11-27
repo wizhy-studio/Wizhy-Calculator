@@ -127,7 +127,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -193,7 +193,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -221,7 +221,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -238,7 +238,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -294,7 +294,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -311,7 +311,7 @@ class CalculatorViewModel(
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay.replace(",", "")
+          state.lastExactResult ?: state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
@@ -393,12 +393,14 @@ class CalculatorViewModel(
         )
     ) {
       is EvalResult.Success -> {
+        val exactPlain = res.value.stripTrailingZeros().toPlainString()
         _uiState.update {
           it.copy(
             resultDisplay = res.formatted,
             previewResult = "",
             errorMessage = null,
             isJustEvaluated = true,
+            lastExactResult = exactPlain,
           )
         }
         val calcType =

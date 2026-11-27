@@ -167,7 +167,7 @@ fun CalculatorScreen(
         }
       } else {
         Column(
-          modifier = Modifier.fillMaxSize(),
+          modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
           verticalArrangement = Arrangement.spacedBy(WizhyDimens.SpaceSm),
         ) {
           CalculatorTopHeader(
@@ -181,7 +181,6 @@ fun CalculatorScreen(
             onCopyClick = ::copyResult,
             onShareClick = ::shareResult,
           )
-          Spacer(modifier = Modifier.weight(1f))
           MemoryRow(
             hasMemory = state.memoryValue != null,
             onMc = { tap(viewModel::onMemoryClear) },

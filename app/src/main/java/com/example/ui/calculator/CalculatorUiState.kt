@@ -10,6 +10,7 @@ data class CalculatorUiState(
   val previewResult: String = "",
   val errorMessage: String? = null,
   val isJustEvaluated: Boolean = false,
+  val lastExactResult: String? = null,
   val isScientificExpanded: Boolean = false,
   val angleMode: AngleMode = AngleMode.DEG,
   val memoryValue: String? = null,

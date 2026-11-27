@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 7 — Integration and UI Polish
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 7 cross-module History/Preferences integration, currency setting, and accessibility polish implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 6 — History and Convenience (implemented & synced)
-- **Next Pending Phase:** Phase 8 — Functional QA and Regression
+- **Current Phase:** Phase 8 — Functional QA and Regression
+- **Current Phase Status:** `NEEDS REVIEW` (Independent second-agent QA review completed, 5 defects fixed with regression tests, `docs/QA_REPORT.md` created; local Gradle build/test execution still blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 7 — Integration and UI Polish (implemented & synced)
+- **Next Pending Phase:** Phase 9 — Security, Performance and Release Build
 
 | Phase | Title | Status |
 |---|---|---|
@@ -31,7 +31,8 @@
 | Phase 5 | Unit Converter (13 Categories) | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 6 | History and Convenience | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 7 | Integration and UI Polish | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 8 | Functional QA and Regression | NOT STARTED |
+| Phase 8 | Functional QA and Regression | NEEDS REVIEW (Independent Review & Fixes Synced; Runtime Tests Pending Toolchain) |
+| Phase 9 | Security, Performance and Release Build | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -85,8 +86,12 @@
   - Added "Save to history" (`BookmarkAdd`) actions in `ConverterScreen` & `ToolsScreen`
   - Added display-only Financial Currency selector (`INR`, `USD`, `EUR`, `GBP`) in `SettingsScreen`
   - Added TalkBack `heading()` semantics on `WizhyScreenHeader`
+- **Phase 8:**
+  - Independent second-agent QA & code review completed
+  - Fixed portrait scientific keypad scroll, non-trig `1e-12` zero-snapping, temperature `±` input toggle, extreme EMI overflow guard, and exact-value chaining after `=`
+  - Added regression tests and created `docs/QA_REPORT.md`
 
-### Incomplete / Pending (Scheduled Phases 8–10)
+### Incomplete / Pending (Scheduled Phases 9–10)
 
 ---
 
@@ -106,8 +111,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-20_b4_phase7_integration_polish/`
+- Latest Backup: `backups/backup_27_November_2026_22-22_b4_phase8_qa_regression/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-20_b4_phase7_integration_polish/`
   - `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`
   - `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`
   - `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`

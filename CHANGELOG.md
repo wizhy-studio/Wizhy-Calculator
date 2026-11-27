@@ -4,6 +4,38 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 8] — 2026-11-27 — Functional QA and Regression
+
+### Summary
+Conducted an independent second-agent QA & code review across all V1 modules, resolved 5 identified defects (2 medium, 3 low), added regression unit tests, and published `docs/QA_REPORT.md`.
+
+### Features Added
+- `docs/QA_REPORT.md`: full independent QA audit and defect resolution log.
+- Temperature `±` sign toggle button in `ConverterScreen.kt`.
+- Regression unit tests in `MathEngineTest.kt`, `FinancialEngineTest.kt`, and `UnitConverterEngineTest.kt`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-22_b4_phase8_qa_regression/`.
+
+### Bugs Fixed
+- Fixed portrait Scientific mode vertical clipping on compact viewports (`CalculatorScreen.kt`).
+- Removed over-aggressive `1e-12` zero-snapping from non-trig `MathEngine.cleanDouble` and `UnitConverterEngine.convert`.
+- Added `Double.isNaN()` / `Double.isInfinite()` overflow guard in `FinancialEngine.calculateEmi`.
+- Preserved unrounded `lastExactResult` in `CalculatorViewModel` when chaining operators after `=`.
+
+### Tests Performed
+- Independent static code & test-evidence review: **PASSED** (5 defects found and fixed).
+- Local Gradle build & unit test execution: **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 8 synchronization).
+
+---
+
 ## [Phase 7] — 2026-11-27 — Integration and UI Polish
 
 ### Summary

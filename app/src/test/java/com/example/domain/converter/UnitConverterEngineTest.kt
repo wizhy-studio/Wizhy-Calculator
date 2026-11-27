@@ -104,4 +104,10 @@ class UnitConverterEngineTest {
       )
     assertTrue(res is ConversionResult.Error)
   }
+
+  @Test
+  fun smallDataStorageConversionsPreservePrecision() {
+    // Regression: 1 bit -> TB = 1.25E-13 (must not snap to 0)
+    assertConvert(1.25e-13, "1", UnitCategory.DATA_STORAGE, "bit", "tb", tolerance = 1e-16)
+  }
 }

@@ -172,8 +172,7 @@ object UnitConverterEngine {
       return ConversionResult.Error("Result out of range")
     }
 
-    val cleaned = if (abs(rawResult) < 1e-12) 0.0 else rawResult
-    val resultBd = BigDecimal.valueOf(cleaned).round(MC).stripTrailingZeros()
+    val resultBd = BigDecimal.valueOf(rawResult).round(MC).stripTrailingZeros()
     val formatted = NumberFormatter.format(resultBd, precision = precision, useGrouping = useGrouping)
     return ConversionResult.Success(
       value = resultBd,

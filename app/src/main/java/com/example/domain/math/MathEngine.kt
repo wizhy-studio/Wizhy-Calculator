@@ -517,7 +517,6 @@ object MathEngine {
   private fun cleanDouble(value: Double): BigDecimal {
     if (value.isNaN()) throw EvalException("Domain error")
     if (value.isInfinite()) throw EvalException("Result out of range")
-    val snapped = if (abs(value) < TRIG_ZERO_EPSILON) 0.0 else value
-    return BigDecimal.valueOf(snapped).round(TRANSCENDENTAL_MC).stripTrailingZeros()
+    return BigDecimal.valueOf(value).round(TRANSCENDENTAL_MC).stripTrailingZeros()
   }
 }

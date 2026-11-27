@@ -84,5 +84,10 @@ class MathEngineTest {
     assertError("asin(2)")
     assertError("tan(90)")
     assertError("(−5)!")
+
+    // Regression: small non-trig values must not be snapped to zero
+    val tinySqrt = MathEngine.evaluate("sqrt(1E-26)")
+    assertTrue(tinySqrt is EvalResult.Success)
+    assertEquals("1E-13", (tinySqrt as EvalResult.Success).formatted)
   }
 }
