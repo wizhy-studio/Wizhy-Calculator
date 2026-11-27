@@ -56,4 +56,22 @@ class CalculatorViewModelTest {
     assertEquals("0", vm.uiState.value.resultDisplay)
     assertEquals("", vm.uiState.value.expression)
   }
+
+  @Test
+  fun togglingScientificModePreservesExpressionAndAngleModeRecalculates() {
+    val vm = CalculatorViewModel()
+    vm.onFunction("sin")
+    vm.onDigit("3")
+    vm.onDigit("0")
+    vm.onParenthesis(")")
+    assertEquals("0.5", vm.uiState.value.resultDisplay)
+
+    vm.onToggleScientificMode()
+    assertEquals("sin(30)", vm.uiState.value.expression)
+    assertEquals("0.5", vm.uiState.value.resultDisplay)
+
+    vm.onToggleAngleMode()
+    assertEquals(com.example.domain.math.AngleMode.RAD, vm.uiState.value.angleMode)
+    assertEquals("sin(30)", vm.uiState.value.expression)
+  }
 }

@@ -1,6 +1,6 @@
 # Wizhy Calculator — Mathematical Expression Engine
 
-**Status:** Basic Engine Implemented (Phase 2 — 2026-11-27)  
+**Status:** Basic & Scientific Engine Implemented (Phase 3 — 2026-11-27)  
 **Module:** `app/src/main/java/com/example/domain/math/`
 
 ---
@@ -18,5 +18,8 @@
 - `A ÷ B%` → `A ÷ (B / 100)` (e.g., `100 ÷ 10% = 1000`)
 - Standalone `B%` → `B / 100` (e.g., `50% = 0.5`)
 
-## 3. Planned Phase 3 Extensions
-- Scientific functions (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `log`, `ln`, `√`, `ⁿ√`, `1/x`, `x!`, `|x|`, `x^y`), constants (`π`, `e`), and `DEG`/`RAD` angle mode.
+## 3. Scientific Functions & Angle Modes (Phase 3)
+- **Angle Modes (`AngleMode.kt`):** `DEG` (default) and `RAD`.
+- **Trigonometry:** `sin`, `cos`, `tan`, `asin`, `acos`, `atan` with near-zero snapping (`1e-12`), domain validation (`|x| > 1` for `asin`/`acos`), and asymptote error (`tan(90°)` → `Undefined`).
+- **Logarithms:** `log` (base 10) and `ln` (natural log) with `x <= 0` domain validation.
+- **Powers, Roots & Other:** `x²`, right-associative `xʸ` (`^`), `sqrt` / `√`, `root(n, x)` (`ⁿ√x`), `1/x`, postfix factorial `x!` (non-negative integers up to 500), `abs` (`|x|`), constants `π` and `e`, and scientific notation (`E`).

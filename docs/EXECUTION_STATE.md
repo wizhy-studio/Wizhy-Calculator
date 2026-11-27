@@ -16,17 +16,18 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 2 — Basic Calculator
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 2 engine, ViewModel, UI, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 1 — Design System and Application Foundation (implemented & synced)
-- **Next Pending Phase:** Phase 3 — Scientific Calculator
+- **Current Phase:** Phase 3 — Scientific Calculator
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 3 scientific engine, expandable keypad, DEG/RAD mode, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 2 — Basic Calculator (implemented & synced)
+- **Next Pending Phase:** Phase 4 — Percentage and Financial Tools
 
 | Phase | Title | Status |
 |---|---|---|
 | Phase 0 | Project Audit and Foundation | COMPLETED |
 | Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 2 | Basic Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 3 | Scientific Calculator | NOT STARTED |
+| Phase 3 | Scientific Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -55,9 +56,12 @@
   - `CalculatorViewModel` hoisted in `WizhyAppShell` (preserving active calculation across tab switches)
   - `CalculatorScreen` with live expression preview, solid 5×4 keypad, `( )`, `±`, `%`, `AC`, `⌫`, `=`, copy-to-clipboard with Snackbar, and landscape support
   - Unit tests (`MathEngineTest.kt`, `CalculatorViewModelTest.kt`) and `docs/CALCULATION_ENGINE.md`
+- **Phase 3:**
+  - `AngleMode` (`DEG` default, `RAD`), trig & inverse trig (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`), `log`, `ln`, `sqrt`, `root(n, x)`, `^`, `x²`, `1/x`, `x!`, `|x|`, `π`, `e`, scientific notation (`E`)
+  - Expandable `ScientificKeypad` in `CalculatorScreen` preserving active expression across mode toggles
+  - Extended `MathEngineTest.kt` and `CalculatorViewModelTest.kt`
 
-### Incomplete / Pending (Scheduled Phases 3–10)
-- Phase 3: Expandable scientific calculator engine & UI
+### Incomplete / Pending (Scheduled Phases 4–10)
 - Phase 4: Percentage tools & 5 financial calculators
 - Phase 5: 13-category unit converter engine & UI
 - Phase 6: Room persistent history, memory register, DataStore settings, haptics, copy/share
@@ -81,8 +85,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`
+- Latest Backup: `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`
   - `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`
   - `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`
 

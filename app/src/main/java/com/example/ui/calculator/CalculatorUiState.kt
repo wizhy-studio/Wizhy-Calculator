@@ -1,6 +1,7 @@
 package com.example.ui.calculator
 
 import androidx.compose.runtime.Immutable
+import com.example.domain.math.AngleMode
 
 @Immutable
 data class CalculatorUiState(
@@ -9,4 +10,6 @@ data class CalculatorUiState(
   val previewResult: String = "",
   val errorMessage: String? = null,
   val isJustEvaluated: Boolean = false,
+  val isScientificExpanded: Boolean = false,
+  val angleMode: AngleMode = AngleMode.DEG,
 )

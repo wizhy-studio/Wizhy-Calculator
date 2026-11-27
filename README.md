@@ -4,7 +4,7 @@
 **Platform:** Native Android (Kotlin, Jetpack Compose, Material 3)  
 **Application ID:** `in.wizhy.calculator`  
 **Version:** `1.0` (`versionCode = 1`)  
-**Current Phase:** Phase 2 — Basic Calculator
+**Current Phase:** Phase 3 — Scientific Calculator
 
 ---
 
@@ -33,7 +33,7 @@ Wizhy Calculator is a planned all-in-one, offline-first Android calculator appli
 | Phase 0 | Project Audit and Foundation | COMPLETED |
 | Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented & Synced; Local Build/Test Toolchain Pending) |
 | Phase 2 | Basic Calculator | NEEDS REVIEW (Implemented & Synced; Local Build/Test Toolchain Pending) |
-| Phase 3 | Scientific Calculator | NOT STARTED |
+| Phase 3 | Scientific Calculator | NEEDS REVIEW (Implemented & Synced; Local Build/Test Toolchain Pending) |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History, Memory and Settings | NOT STARTED |

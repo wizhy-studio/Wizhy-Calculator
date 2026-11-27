@@ -50,4 +50,39 @@ class MathEngineTest {
     assertEval("-15", "−5 × 3")
     assertEval("15", "−5 × −3")
   }
+
+  @Test
+  fun mandatoryScientificQaCases() {
+    assertEval("12", "sqrt(144)")
+    assertEval("25", "5^2")
+    assertEval("0.5", "sin(30)")
+    assertEval("0.5", "cos(60)")
+    assertEval("1", "tan(45)")
+    assertEval("2", "log(100)")
+    assertEval("1", "ln(e)")
+    assertEval("120", "5!")
+    assertEval("8", "2^3")
+    assertError("1 ÷ 0")
+  }
+
+  @Test
+  fun inverseTrigRadModeRootsAbsAndSciNotation() {
+    assertEval("30", "asin(0.5)")
+    assertEval("60", "acos(0.5)")
+    assertEval("45", "atan(1)")
+    assertEval("42", "abs(−42)")
+    assertEval("3", "root(3, 27)")
+    assertEval("1500", "1.5E3")
+    assertEval("512", "2^3^2")
+
+    val radSin = MathEngine.evaluate("sin(π ÷ 6)", angleMode = AngleMode.RAD)
+    assertTrue(radSin is EvalResult.Success)
+    assertEquals("0.5", (radSin as EvalResult.Success).formatted)
+
+    assertError("sqrt(−1)")
+    assertError("log(0)")
+    assertError("asin(2)")
+    assertError("tan(90)")
+    assertError("(−5)!")
+  }
 }

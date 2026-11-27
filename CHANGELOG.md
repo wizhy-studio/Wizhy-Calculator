@@ -4,6 +4,38 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 3] — 2026-11-27 — Scientific Calculator
+
+### Summary
+Extended `MathEngine`, `CalculatorViewModel`, and `CalculatorScreen` with full scientific calculation support (`DEG`/`RAD` trigonometry, inverse trig, logarithms, powers, roots, factorial, reciprocal, absolute value, `π`, `e`, scientific notation) and an expandable scientific keypad that preserves the active expression.
+
+### Features Added
+- `domain/math/AngleMode.kt`: `DEG` (default) and `RAD` modes.
+- `MathEngine.kt`: added `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `log`, `ln`, `sqrt`/`√`, `root(n, x)`, right-associative `^`, postfix `!`, `abs`, constants `π` and `e`, scientific notation (`E`), and domain/asymptote error checks.
+- `CalculatorScreen.kt` & `CalculatorViewModel.kt`: `Sci`/`Basic` mode toggle, `DEG`/`RAD` toggle, animated `ScientificKeypad`, and function-token-aware backspace.
+- Unit tests: added Section 11.25 scientific QA cases to `MathEngineTest.kt` and mode/angle tests to `CalculatorViewModelTest.kt`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`.
+
+### Features Changed
+- Updated `docs/CALCULATION_ENGINE.md`, `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 3 synchronization).
+
+---
+
 ## [Phase 2] — 2026-11-27 — Basic Calculator
 
 ### Summary
