@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 8 — Functional QA and Regression
-- **Current Phase Status:** `NEEDS REVIEW` (Independent second-agent QA review completed, 5 defects fixed with regression tests, `docs/QA_REPORT.md` created; local Gradle build/test execution still blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 7 — Integration and UI Polish (implemented & synced)
-- **Next Pending Phase:** Phase 9 — Security, Performance and Release Build
+- **Current Phase:** Phase 9 — Security, Performance and Release Build
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 9 security/privacy/plugin audit, R8 release minification, `.gitignore` hardening, `RELEASE_CHECKLIST.md`, and `docs/BUILD_GUIDE.md` complete; signed AAB/APK generation blocked locally by missing Android SDK 36, Gradle 9.3.1, and upload keystore)
+- **Last Completed Phase:** Phase 8 — Functional QA and Regression (implemented & synced)
+- **Next Pending Phase:** Phase 10 — Google Play Store ASO and Publishing Readiness
 
 | Phase | Title | Status |
 |---|---|---|
@@ -32,7 +32,8 @@
 | Phase 6 | History and Convenience | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 7 | Integration and UI Polish | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 8 | Functional QA and Regression | NEEDS REVIEW (Independent Review & Fixes Synced; Runtime Tests Pending Toolchain) |
-| Phase 9 | Security, Performance and Release Build | NOT STARTED |
+| Phase 9 | Security, Performance and Release Build | NEEDS REVIEW (Audit, R8, Docs Synced; AAB/APK Build Pending Toolchain & Keystore) |
+| Phase 10 | Google Play Store ASO and Publishing Readiness | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -90,8 +91,13 @@
   - Independent second-agent QA & code review completed
   - Fixed portrait scientific keypad scroll, non-trig `1e-12` zero-snapping, temperature `±` input toggle, extreme EMI overflow guard, and exact-value chaining after `=`
   - Added regression tests and created `docs/QA_REPORT.md`
+- **Phase 9:**
+  - Removed unused `google-services` & `secrets` template plugins from Gradle
+  - Enabled R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) with Room/stack-trace ProGuard rules
+  - Hardened `.gitignore` (`*.jks`, `*.keystore`, `*.bak`, `backups/`, `Archive/`)
+  - Created `RELEASE_CHECKLIST.md` and `docs/BUILD_GUIDE.md`
 
-### Incomplete / Pending (Scheduled Phases 9–10)
+### Incomplete / Pending (Scheduled Phase 10 + Toolchain Verification)
 
 ---
 
@@ -111,8 +117,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-22_b4_phase8_qa_regression/`
+- Latest Backup: `backups/backup_27_November_2026_22-30_b4_phase9_security_release/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-22_b4_phase8_qa_regression/`
   - `backups/backup_27_November_2026_22-20_b4_phase7_integration_polish/`
   - `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`
   - `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`

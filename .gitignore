@@ -15,4 +15,9 @@
 .cxx
 local.properties
 .env
+*.jks
+*.keystore
+*.bak
 debug.keystore
+backups/
+Archive/

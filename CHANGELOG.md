@@ -4,6 +4,39 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 9] — 2026-11-27 — Security, Performance and Release Build
+
+### Summary
+Completed security, permissions, dependency, and Gradle plugin audit; removed unused `google-services` and `secrets` template plugins; enabled R8 minification and resource shrinking for `release` builds; hardened `.gitignore` against keystore/backup leaks; and created `RELEASE_CHECKLIST.md` and `docs/BUILD_GUIDE.md`.
+
+### Features Added
+- `RELEASE_CHECKLIST.md`: V1 security, privacy, target API 36, and release verification checklist.
+- `docs/BUILD_GUIDE.md`: instructions for unit tests, release APK, signed AAB generation, and keystore security.
+- Pre-modification backup under `backups/backup_27_November_2026_22-30_b4_phase9_security_release/`.
+
+### Features Changed
+- Removed `google-services` and `secrets` plugins from `build.gradle.kts` and `app/build.gradle.kts`.
+- Enabled `isMinifyEnabled = true` and `isShrinkResources = true` in `app/build.gradle.kts` release buildType; updated `app/proguard-rules.pro`.
+- Hardened `.gitignore` (`*.jks`, `*.keystore`, `*.bak`, `backups/`, `Archive/`).
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- Removed residual template Google Services / Secrets Gradle plugins that were unnecessary for offline-first V1.
+
+### Tests Performed
+- Local Gradle release build (`:app:bundleRelease` / `:app:assembleRelease`) & unit tests: **NOT RUN** (Android SDK API 36, Gradle 9.3.1, and release upload keystore not present on this host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK, Gradle toolchain, and upload keystore).
+
+### Known Limitations
+- Signed AAB/APK artifacts cannot be generated on this host until Android SDK 36, Gradle 9.3.1, and the user's upload keystore are provided.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 9 synchronization).
+
+---
+
 ## [Phase 8] — 2026-11-27 — Functional QA and Regression
 
 ### Summary
