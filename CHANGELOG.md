@@ -4,6 +4,44 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 6] — 2026-11-27 — History and Convenience
+
+### Summary
+Implemented Room persistent calculation history (`WizhyDatabase`, `HistoryEntity`, `HistoryDao`, `HistoryRepository`), Jetpack DataStore preferences (`PreferencesRepository`, `UserPreferences`), `AppContainer` & `WizhyApplication`, `MC`/`MR`/`M+`/`M−`/`MS` memory register with visual indicator, haptic feedback, `HistoryScreen` (filter, reuse, copy, share, delete, clear all), `SettingsScreen` (theme, precision, angle mode, haptics, thousands separators, clear history, about/privacy), and unit tests.
+
+### Features Added
+- `data/local/`: `CalculationType.kt`, `HistoryEntity.kt`, `HistoryDao.kt`, `WizhyDatabase.kt`, `HistoryRepository.kt`.
+- `data/preferences/`: `UserPreferences.kt`, `PreferencesRepository.kt`.
+- `di/AppContainer.kt` & `WizhyApplication.kt`.
+- `ui/history/HistoryViewModel.kt` & `HistoryScreen.kt`.
+- `ui/settings/SettingsViewModel.kt` & `SettingsScreen.kt`.
+- Memory operations & indicator (`MC`, `MR`, `M+`, `M−`, `MS`) and haptic feedback in `CalculatorViewModel` & `CalculatorScreen`.
+- Unit tests: `CalculatorMemoryAndPreferencesTest.kt`.
+- Pre-modification backup under `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`.
+
+### Features Changed
+- Enabled `androidx.datastore.preferences` in `app/build.gradle.kts`.
+- Registered `.WizhyApplication` in `AndroidManifest.xml`.
+- Updated `MainActivity.kt` and `WizhyNavHost.kt` to wire `AppContainer` and replace `HistoryFoundationScreen` / `SettingsFoundationScreen`.
+- Updated `docs/EXECUTION_STATE.md`, `README.md`, and `KNOWN_ISSUES.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` not installed on this Windows host).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 6 synchronization).
+
+---
+
 ## [Phase 5] — 2026-11-27 — Unit Converter (13 Categories)
 
 ### Summary

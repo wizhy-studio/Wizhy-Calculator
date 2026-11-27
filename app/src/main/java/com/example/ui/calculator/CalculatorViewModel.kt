@@ -1,21 +1,74 @@
 package com.example.ui.calculator
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.example.data.local.CalculationType
+import com.example.data.preferences.PreferencesRepository
+import com.example.data.repository.HistoryRepository
 import com.example.domain.math.AngleMode
 import com.example.domain.math.EvalResult
 import com.example.domain.math.MathEngine
+import com.example.domain.math.NumberFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.math.BigDecimal
 
-class CalculatorViewModel : ViewModel() {
+class CalculatorViewModel(
+  private val historyRepository: HistoryRepository? = null,
+  private val preferencesRepository: PreferencesRepository? = null,
+) : ViewModel() {
   private val _uiState = MutableStateFlow(CalculatorUiState())
   val uiState: StateFlow<CalculatorUiState> = _uiState.asStateFlow()
 
   private val binaryOps = setOf('+', '−', '×', '÷', '^')
   private val funcPrefixes =
     listOf("asin(", "acos(", "atan(", "sqrt(", "root(", "sin(", "cos(", "tan(", "log(", "abs(", "ln(")
+  private var initializedFromPrefs = false
+
+  init {
+    preferencesRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.preferences.collect { prefs ->
+          _uiState.update { current ->
+            val angle = if (!initializedFromPrefs) prefs.defaultAngleMode else current.angleMode
+            initializedFromPrefs = true
+            val updated =
+              current.copy(
+                memoryValue = prefs.memoryValue,
+                precision = prefs.precision,
+                thousandsSeparators = prefs.thousandsSeparators,
+                hapticEnabled = prefs.hapticEnabled,
+                angleMode = angle,
+              )
+            if (updated.expression.isNotBlank() && updated.errorMessage == null) {
+              when (
+                val res =
+                  MathEngine.evaluate(
+                    updated.expression,
+                    angleMode = updated.angleMode,
+                    precision = updated.precision,
+                    useGrouping = updated.thousandsSeparators,
+                  )
+              ) {
+                is EvalResult.Success ->
+                  updated.copy(
+                    resultDisplay = res.formatted,
+                    previewResult = if (updated.isJustEvaluated) "" else res.formatted,
+                  )
+                is EvalResult.Error -> updated
+              }
+            } else {
+              updated
+            }
+          }
+        }
+      }
+    }
+  }
 
   fun onToggleScientificMode() {
     _uiState.update { it.copy(isScientificExpanded = !it.isScientificExpanded) }
@@ -27,12 +80,7 @@ class CalculatorViewModel : ViewModel() {
       if (state.expression.isBlank()) {
         state.copy(angleMode = nextMode)
       } else {
-        updateWithPreview(
-          expr = state.expression,
-          isJustEvaluated = state.isJustEvaluated,
-          angleMode = nextMode,
-          isScientificExpanded = state.isScientificExpanded,
-        )
+        updateWithPreview(state, state.expression, state.isJustEvaluated, nextMode)
       }
     }
   }
@@ -49,7 +97,7 @@ class CalculatorViewModel : ViewModel() {
         } else {
           baseExpr + digit
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
@@ -69,7 +117,7 @@ class CalculatorViewModel : ViewModel() {
             baseExpr.last() == 'π' || baseExpr.last() == 'e' -> baseExpr + "×0."
           else -> baseExpr + "."
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
@@ -79,14 +127,14 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
 
       if (baseExpr.isEmpty()) {
         return@update if (opChar == '−') {
-          updateWithPreview("−", isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+          updateWithPreview(state, "−", isJustEvaluated = false)
         } else {
           state
         }
@@ -110,7 +158,7 @@ class CalculatorViewModel : ViewModel() {
           last == '.' -> baseExpr.dropLast(1) + opChar
           else -> baseExpr + opChar
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
@@ -123,7 +171,7 @@ class CalculatorViewModel : ViewModel() {
         } else {
           baseExpr + "$name("
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
@@ -137,7 +185,7 @@ class CalculatorViewModel : ViewModel() {
         } else {
           baseExpr + symbol
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
@@ -145,18 +193,13 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
       val last = baseExpr.lastOrNull() ?: return@update state
       if (last.isDigit() || last == ')' || last == 'π' || last == 'e') {
-        updateWithPreview(
-          baseExpr + "^2",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        updateWithPreview(state, baseExpr + "^2", isJustEvaluated = false)
       } else {
         state
       }
@@ -170,8 +213,7 @@ class CalculatorViewModel : ViewModel() {
   fun onReciprocal() {
     _uiState.update { state ->
       val baseExpr = if (state.isJustEvaluated) "" else state.expression
-      val nextExpr = baseExpr + "1÷("
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, baseExpr + "1÷(", isJustEvaluated = false)
     }
   }
 
@@ -179,18 +221,13 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
       val last = baseExpr.lastOrNull() ?: return@update state
       if (last.isDigit() || last == ')') {
-        updateWithPreview(
-          baseExpr + "!",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        updateWithPreview(state, baseExpr + "!", isJustEvaluated = false)
       } else {
         state
       }
@@ -201,18 +238,13 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
       val last = baseExpr.lastOrNull() ?: return@update state
       if (last.isDigit()) {
-        updateWithPreview(
-          baseExpr + "E",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        updateWithPreview(state, baseExpr + "E", isJustEvaluated = false)
       } else {
         state
       }
@@ -226,12 +258,7 @@ class CalculatorViewModel : ViewModel() {
       if (expr.count { it == '(' } > expr.count { it == ')' } &&
         (last.isDigit() || last == ')' || last == 'π' || last == 'e' || last == '!')
       ) {
-        updateWithPreview(
-          expr + ",",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        updateWithPreview(state, expr + ",", isJustEvaluated = false)
       } else {
         state
       }
@@ -249,18 +276,13 @@ class CalculatorViewModel : ViewModel() {
           } else {
             baseExpr + "("
           }
-        updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+        updateWithPreview(state, nextExpr, isJustEvaluated = false)
       } else {
         val openCount = baseExpr.count { it == '(' }
         val closeCount = baseExpr.count { it == ')' }
         val last = baseExpr.lastOrNull()
         if (openCount > closeCount && last != null && last != '(' && last != ',' && last !in binaryOps) {
-          updateWithPreview(
-            baseExpr + ")",
-            isJustEvaluated = false,
-            state.angleMode,
-            state.isScientificExpanded,
-          )
+          updateWithPreview(state, baseExpr + ")", isJustEvaluated = false)
         } else {
           state
         }
@@ -272,18 +294,13 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
       val last = baseExpr.lastOrNull() ?: return@update state
       if (last.isDigit() || last == ')') {
-        updateWithPreview(
-          baseExpr + "%",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        updateWithPreview(state, baseExpr + "%", isJustEvaluated = false)
       } else {
         state
       }
@@ -294,25 +311,15 @@ class CalculatorViewModel : ViewModel() {
     _uiState.update { state ->
       val baseExpr =
         if (state.isJustEvaluated && state.errorMessage == null) {
-          state.resultDisplay
+          state.resultDisplay.replace(",", "")
         } else {
           state.expression
         }
       if (baseExpr.isEmpty()) {
-        return@update updateWithPreview(
-          "−",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        return@update updateWithPreview(state, "−", isJustEvaluated = false)
       }
       if (baseExpr == "−") {
-        return@update updateWithPreview(
-          "",
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        return@update updateWithPreview(state, "", isJustEvaluated = false)
       }
 
       val wrappedRegex = Regex("""\(−(\d+(?:\.\d+)?)\)$""")
@@ -320,38 +327,19 @@ class CalculatorViewModel : ViewModel() {
       if (wrappedMatch != null) {
         val num = wrappedMatch.groupValues[1]
         val nextExpr = baseExpr.removeRange(wrappedMatch.range) + num
-        return@update updateWithPreview(
-          nextExpr,
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        return@update updateWithPreview(state, nextExpr, isJustEvaluated = false)
       }
 
       if (baseExpr.startsWith("−") && baseExpr.drop(1).all { it.isDigit() || it == '.' }) {
-        return@update updateWithPreview(
-          baseExpr.drop(1),
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+        return@update updateWithPreview(state, baseExpr.drop(1), isJustEvaluated = false)
       }
 
       val trailingNum = extractTrailingNumberToken(baseExpr)
       if (trailingNum.isNotEmpty()) {
         val prefix = baseExpr.dropLast(trailingNum.length)
         val nextExpr =
-          if (prefix.isEmpty()) {
-            "−$trailingNum"
-          } else {
-            "$prefix(−$trailingNum)"
-          }
-        return@update updateWithPreview(
-          nextExpr,
-          isJustEvaluated = false,
-          state.angleMode,
-          state.isScientificExpanded,
-        )
+          if (prefix.isEmpty()) "−$trailingNum" else "$prefix(−$trailingNum)"
+        return@update updateWithPreview(state, nextExpr, isJustEvaluated = false)
       }
 
       state
@@ -375,37 +363,107 @@ class CalculatorViewModel : ViewModel() {
         } else {
           state.expression.dropLast(1)
         }
-      updateWithPreview(nextExpr, isJustEvaluated = false, state.angleMode, state.isScientificExpanded)
+      updateWithPreview(state, nextExpr, isJustEvaluated = false)
     }
   }
 
   fun onClear() {
     _uiState.update { state ->
-      CalculatorUiState(
-        isScientificExpanded = state.isScientificExpanded,
-        angleMode = state.angleMode,
+      state.copy(
+        expression = "",
+        resultDisplay = "0",
+        previewResult = "",
+        errorMessage = null,
+        isJustEvaluated = false,
       )
     }
   }
 
   fun onEquals() {
-    _uiState.update { state ->
-      val expr = state.expression
-      if (expr.isBlank()) return@update state
-      when (val res = MathEngine.evaluate(expr, angleMode = state.angleMode)) {
-        is EvalResult.Success ->
-          state.copy(
+    val current = _uiState.value
+    val expr = current.expression
+    if (expr.isBlank()) return
+    when (
+      val res =
+        MathEngine.evaluate(
+          expr,
+          angleMode = current.angleMode,
+          precision = current.precision,
+          useGrouping = current.thousandsSeparators,
+        )
+    ) {
+      is EvalResult.Success -> {
+        _uiState.update {
+          it.copy(
             resultDisplay = res.formatted,
             previewResult = "",
             errorMessage = null,
             isJustEvaluated = true,
           )
-        is EvalResult.Error ->
-          state.copy(
+        }
+        val calcType =
+          if (current.isScientificExpanded || expr.any { it.isLetter() || it == 'π' || it == '√' || it == '^' || it == '!' }) {
+            CalculationType.SCIENTIFIC
+          } else {
+            CalculationType.BASIC
+          }
+        historyRepository?.let { repo ->
+          viewModelScope.launch {
+            repo.record(
+              type = calcType,
+              expression = expr,
+              result = res.formatted,
+              metadata = current.angleMode.label,
+            )
+          }
+        }
+      }
+      is EvalResult.Error -> {
+        _uiState.update {
+          it.copy(
             errorMessage = res.message,
             isJustEvaluated = false,
           )
+        }
       }
+    }
+  }
+
+  // Memory Operations (MC, MR, M+, M−, MS)
+  fun onMemoryClear() {
+    persistMemory(null)
+  }
+
+  fun onMemoryRecall() {
+    val mem = _uiState.value.memoryValue ?: return
+    _uiState.update { state ->
+      val baseExpr = if (state.isJustEvaluated) "" else state.expression
+      val formattedMem = if (mem.startsWith("-")) "(−${mem.drop(1)})" else mem
+      updateWithPreview(state, baseExpr + formattedMem, isJustEvaluated = false)
+    }
+  }
+
+  fun onMemoryStore() {
+    val currentVal = resolveCurrentNumericValue() ?: return
+    val formatted = NumberFormatter.format(currentVal)
+    persistMemory(formatted)
+  }
+
+  fun onMemoryAdd() {
+    val currentVal = resolveCurrentNumericValue() ?: return
+    val existing = _uiState.value.memoryValue?.toBigDecimalOrNull() ?: BigDecimal.ZERO
+    persistMemory(NumberFormatter.format(existing.add(currentVal)))
+  }
+
+  fun onMemorySubtract() {
+    val currentVal = resolveCurrentNumericValue() ?: return
+    val existing = _uiState.value.memoryValue?.toBigDecimalOrNull() ?: BigDecimal.ZERO
+    persistMemory(NumberFormatter.format(existing.subtract(currentVal)))
+  }
+
+  fun reuseExpression(expression: String) {
+    _uiState.update { state ->
+      updateWithPreview(state, expression, isJustEvaluated = false)
     }
   }
 
@@ -420,30 +478,57 @@ class CalculatorViewModel : ViewModel() {
     }
   }
 
+  private fun resolveCurrentNumericValue(): BigDecimal? {
+    val state = _uiState.value
+    if (state.expression.isNotBlank()) {
+      val res = MathEngine.evaluate(state.expression, angleMode = state.angleMode)
+      if (res is EvalResult.Success) return res.value
+    }
+    return state.resultDisplay.replace(",", "").toBigDecimalOrNull()
+  }
+
+  private fun persistMemory(value: String?) {
+    _uiState.update { it.copy(memoryValue = value) }
+    preferencesRepository?.let { repo ->
+      viewModelScope.launch { repo.setMemoryValue(value) }
+    }
+  }
+
   private fun updateWithPreview(
+    state: CalculatorUiState,
     expr: String,
     isJustEvaluated: Boolean,
-    angleMode: AngleMode,
-    isScientificExpanded: Boolean,
+    angleMode: AngleMode = state.angleMode,
   ): CalculatorUiState {
     if (expr.isBlank()) {
-      return CalculatorUiState(
-        isScientificExpanded = isScientificExpanded,
+      return state.copy(
+        expression = "",
+        resultDisplay = "0",
+        previewResult = "",
+        errorMessage = null,
+        isJustEvaluated = false,
         angleMode = angleMode,
       )
     }
     val preview =
-      when (val res = MathEngine.evaluate(expr, angleMode = angleMode)) {
+      when (
+        val res =
+          MathEngine.evaluate(
+            expr,
+            angleMode = angleMode,
+            precision = state.precision,
+            useGrouping = state.thousandsSeparators,
+          )
+      ) {
         is EvalResult.Success -> res.formatted
         is EvalResult.Error -> ""
       }
-    return CalculatorUiState(
+    return state.copy(
       expression = expr,
-      resultDisplay = if (preview.isNotEmpty()) preview else _uiState.value.resultDisplay,
+      resultDisplay = if (preview.isNotEmpty()) preview else state.resultDisplay,
       previewResult = preview,
       errorMessage = null,
       isJustEvaluated = isJustEvaluated,
-      isScientificExpanded = isScientificExpanded,
       angleMode = angleMode,
     )
   }
@@ -461,5 +546,18 @@ class CalculatorViewModel : ViewModel() {
     if (expr.length == 1) return true
     val prev = expr[expr.length - 2]
     return prev in binaryOps || prev == '(' || prev == ','
+  }
+
+  companion object {
+    fun provideFactory(
+      historyRepository: HistoryRepository,
+      preferencesRepository: PreferencesRepository,
+    ): ViewModelProvider.Factory =
+      object : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+          return CalculatorViewModel(historyRepository, preferencesRepository) as T
+        }
+      }
   }
 }

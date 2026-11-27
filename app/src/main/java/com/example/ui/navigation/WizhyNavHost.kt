@@ -28,13 +28,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.di.AppContainer
 import com.example.ui.calculator.CalculatorScreen
 import com.example.ui.calculator.CalculatorViewModel
 import com.example.ui.converter.ConverterScreen
 import com.example.ui.converter.ConverterViewModel
-import com.example.ui.history.HistoryFoundationScreen
-import com.example.ui.settings.SettingsFoundationScreen
-import com.example.ui.theme.ThemeMode
+import com.example.ui.history.HistoryScreen
+import com.example.ui.history.HistoryViewModel
+import com.example.ui.settings.SettingsScreen
+import com.example.ui.settings.SettingsViewModel
 import com.example.ui.theme.WizhyTheme
 import com.example.ui.tools.ToolsScreen
 import com.example.ui.tools.ToolsViewModel
@@ -46,17 +48,34 @@ import com.example.ui.tools.ToolsViewModel
  */
 @Composable
 fun WizhyAppShell(
-  themeMode: ThemeMode,
-  onThemeModeChange: (ThemeMode) -> Unit,
+  appContainer: AppContainer,
   modifier: Modifier = Modifier,
   navController: NavHostController = rememberNavController(),
 ) {
   val navBackStackEntry by navController.currentBackStackEntryAsState()
   val currentDestination = navBackStackEntry?.destination
   val destinations = WizhyDestination.entries
-  val calculatorViewModel: CalculatorViewModel = viewModel()
+
+  val calculatorViewModel: CalculatorViewModel =
+    viewModel(
+      factory =
+        CalculatorViewModel.provideFactory(
+          historyRepository = appContainer.historyRepository,
+          preferencesRepository = appContainer.preferencesRepository,
+        ),
+    )
   val converterViewModel: ConverterViewModel = viewModel()
   val toolsViewModel: ToolsViewModel = viewModel()
+  val historyViewModel: HistoryViewModel =
+    viewModel(factory = HistoryViewModel.provideFactory(appContainer.historyRepository))
+  val settingsViewModel: SettingsViewModel =
+    viewModel(
+      factory =
+        SettingsViewModel.provideFactory(
+          preferencesRepository = appContainer.preferencesRepository,
+          historyRepository = appContainer.historyRepository,
+        ),
+    )
 
   fun navigateTo(destination: WizhyDestination) {
     navController.navigate(destination.route) {
@@ -161,12 +180,17 @@ fun WizhyAppShell(
             ConverterScreen(viewModel = converterViewModel)
           }
           composable(WizhyDestination.TOOLS.route) { ToolsScreen(viewModel = toolsViewModel) }
-          composable(WizhyDestination.HISTORY.route) { HistoryFoundationScreen() }
-          composable(WizhyDestination.SETTINGS.route) {
-            SettingsFoundationScreen(
-              themeMode = themeMode,
-              onThemeModeChange = onThemeModeChange,
+          composable(WizhyDestination.HISTORY.route) {
+            HistoryScreen(
+              viewModel = historyViewModel,
+              onReuseExpression = { expr ->
+                calculatorViewModel.reuseExpression(expr)
+                navigateTo(WizhyDestination.CALCULATE)
+              },
             )
+          }
+          composable(WizhyDestination.SETTINGS.route) {
+            SettingsScreen(viewModel = settingsViewModel)
           }
         }
       }

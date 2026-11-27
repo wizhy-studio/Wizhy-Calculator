@@ -16,10 +16,10 @@
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 5 — Unit Converter (13 Categories)
-- **Current Phase Status:** `NEEDS REVIEW` (Phase 5 13-category UnitConverterEngine, ConverterViewModel, ConverterScreen with search/swap/precision/copy/share, unit tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
-- **Last Completed Phase:** Phase 4 — Percentage and Financial Tools (implemented & synced)
-- **Next Pending Phase:** Phase 6 — History and Convenience
+- **Current Phase:** Phase 6 — History and Convenience
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 6 Room history, DataStore preferences, memory register, haptics, HistoryScreen, SettingsScreen, and unit tests implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 5 — Unit Converter (13 Categories) (implemented & synced)
+- **Next Pending Phase:** Phase 7 — Integration and UI Polish
 
 | Phase | Title | Status |
 |---|---|---|
@@ -29,7 +29,8 @@
 | Phase 3 | Scientific Calculator | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 4 | Percentage and Financial Tools | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
 | Phase 5 | Unit Converter (13 Categories) | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
-| Phase 6 | History and Convenience | NOT STARTED |
+| Phase 6 | History and Convenience | NEEDS REVIEW (Implemented & Synced; Local Toolchain Pending) |
+| Phase 7 | Integration and UI Polish | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
 | Phase 5 | Unit Converter (13 Categories) | NOT STARTED |
 | Phase 6 | History and Convenience | NOT STARTED |
@@ -71,9 +72,15 @@
   - `UnitCategory` & `UnitConverterEngine` covering all 13 approved categories (including SI vs IEC Data Storage, thermochemical calorie, mechanical horsepower, affine Temperature, and reciprocal Fuel Economy)
   - `ConverterViewModel` & `ConverterScreen` with unit search dialog, swap, precision selector, clear, copy, and native share
   - `UnitConverterEngineTest.kt` and `docs/UNIT_CONVERSION_REFERENCE.md`
+- **Phase 6:**
+  - Room database (`WizhyDatabase`, `HistoryEntity`, `HistoryDao`, `HistoryRepository`) for persistent calculation history
+  - Jetpack DataStore (`PreferencesRepository`, `UserPreferences`) for theme, precision, haptics, angle mode, thousands separators, currency, and memory persistence
+  - `AppContainer` & `WizhyApplication` wiring
+  - Memory functions (`MC`, `MR`, `M+`, `M−`, `MS`) + indicator & haptic feedback in `CalculatorScreen`
+  - `HistoryScreen` (filter, reuse, copy, share, delete, clear all with confirmation, empty state) & `SettingsScreen`
+  - `CalculatorMemoryAndPreferencesTest.kt`
 
-### Incomplete / Pending (Scheduled Phases 6–10)
-- Phase 6: Room persistent history, memory register, DataStore settings, haptics, copy/share
+### Incomplete / Pending (Scheduled Phases 7–10)
 - Phase 7–10: Integration polish, landscape layout, QA/regression, signed release AAB/APK, Play Store ASO & publishing kit
 
 ---
@@ -94,8 +101,9 @@
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`
+- Latest Backup: `backups/backup_27_November_2026_22-13_b4_phase6_history_convenience/`
 - Prior Backups:
+  - `backups/backup_27_November_2026_22-09_b4_phase5_unit_converter/`
   - `backups/backup_27_November_2026_22-04_b4_phase4_percentage_financial/`
   - `backups/backup_27_November_2026_22-01_b4_phase3_scientific_calculator/`
   - `backups/backup_27_November_2026_21-58_b4_phase2_basic_calculator/`

@@ -1,5 +1,6 @@
 package com.example.ui.calculator
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -24,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,7 +45,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -66,8 +72,17 @@ fun CalculatorScreen(
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
   val clipboardManager = LocalClipboardManager.current
+  val context = LocalContext.current
+  val haptics = LocalHapticFeedback.current
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
+
+  fun tap(action: () -> Unit) {
+    if (state.hapticEnabled) {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+    }
+    action()
+  }
 
   fun copyResult() {
     val text = viewModel.getCopyableResult()
@@ -76,6 +91,18 @@ fun CalculatorScreen(
       snackbarHostState.currentSnackbarData?.dismiss()
       snackbarHostState.showSnackbar("Copied: $text")
     }
+  }
+
+  fun shareResult() {
+    val text =
+      if (state.expression.isNotBlank()) "${state.expression} = ${viewModel.getCopyableResult()}"
+      else viewModel.getCopyableResult()
+    val intent =
+      Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+      }
+    context.startActivity(Intent.createChooser(intent, "Share Calculation"))
   }
 
   Scaffold(
@@ -100,16 +127,29 @@ fun CalculatorScreen(
             CalculatorTopHeader(
               isScientificExpanded = state.isScientificExpanded,
               angleMode = state.angleMode,
-              onToggleScientific = viewModel::onToggleScientificMode,
-              onToggleAngle = viewModel::onToggleAngleMode,
+              onToggleScientific = { tap(viewModel::onToggleScientificMode) },
+              onToggleAngle = { tap(viewModel::onToggleAngleMode) },
             )
-            CalculatorDisplayCard(state = state, onCopyClick = ::copyResult)
+            CalculatorDisplayCard(
+              state = state,
+              onCopyClick = ::copyResult,
+              onShareClick = ::shareResult,
+            )
           }
           Column(
             modifier =
               Modifier.weight(1.2f).fillMaxHeight().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Bottom,
           ) {
+            MemoryRow(
+              hasMemory = state.memoryValue != null,
+              onMc = { tap(viewModel::onMemoryClear) },
+              onMr = { tap(viewModel::onMemoryRecall) },
+              onMPlus = { tap(viewModel::onMemoryAdd) },
+              onMMinus = { tap(viewModel::onMemorySubtract) },
+              onMs = { tap(viewModel::onMemoryStore) },
+              modifier = Modifier.padding(bottom = WizhyDimens.SpaceXs),
+            )
             AnimatedVisibility(
               visible = state.isScientificExpanded,
               enter = expandVertically() + fadeIn(),
@@ -118,10 +158,11 @@ fun CalculatorScreen(
               ScientificKeypad(
                 angleMode = state.angleMode,
                 viewModel = viewModel,
+                onTap = ::tap,
                 modifier = Modifier.padding(bottom = WizhyDimens.SpaceSm),
               )
             }
-            CalculatorKeypad(viewModel = viewModel)
+            CalculatorKeypad(viewModel = viewModel, onTap = ::tap)
           }
         }
       } else {
@@ -132,11 +173,23 @@ fun CalculatorScreen(
           CalculatorTopHeader(
             isScientificExpanded = state.isScientificExpanded,
             angleMode = state.angleMode,
-            onToggleScientific = viewModel::onToggleScientificMode,
-            onToggleAngle = viewModel::onToggleAngleMode,
+            onToggleScientific = { tap(viewModel::onToggleScientificMode) },
+            onToggleAngle = { tap(viewModel::onToggleAngleMode) },
           )
-          CalculatorDisplayCard(state = state, onCopyClick = ::copyResult)
+          CalculatorDisplayCard(
+            state = state,
+            onCopyClick = ::copyResult,
+            onShareClick = ::shareResult,
+          )
           Spacer(modifier = Modifier.weight(1f))
+          MemoryRow(
+            hasMemory = state.memoryValue != null,
+            onMc = { tap(viewModel::onMemoryClear) },
+            onMr = { tap(viewModel::onMemoryRecall) },
+            onMPlus = { tap(viewModel::onMemoryAdd) },
+            onMMinus = { tap(viewModel::onMemorySubtract) },
+            onMs = { tap(viewModel::onMemoryStore) },
+          )
           AnimatedVisibility(
             visible = state.isScientificExpanded,
             enter = expandVertically() + fadeIn(),
@@ -145,10 +198,10 @@ fun CalculatorScreen(
             ScientificKeypad(
               angleMode = state.angleMode,
               viewModel = viewModel,
-              modifier = Modifier.padding(bottom = WizhyDimens.SpaceXs),
+              onTap = ::tap,
             )
           }
-          CalculatorKeypad(viewModel = viewModel)
+          CalculatorKeypad(viewModel = viewModel, onTap = ::tap)
         }
       }
     }
@@ -195,6 +248,7 @@ private fun CalculatorTopHeader(
 private fun CalculatorDisplayCard(
   state: CalculatorUiState,
   onCopyClick: () -> Unit,
+  onShareClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   WizhyGlassCard(modifier = modifier.fillMaxWidth()) {
@@ -204,15 +258,40 @@ private fun CalculatorDisplayCard(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        IconButton(
-          onClick = onCopyClick,
-          modifier = Modifier.semantics { contentDescription = "Copy result" },
-        ) {
-          Icon(
-            imageVector = Icons.Outlined.ContentCopy,
-            contentDescription = "Copy result",
-            tint = MaterialTheme.colorScheme.primary,
-          )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          IconButton(
+            onClick = onCopyClick,
+            modifier = Modifier.semantics { contentDescription = "Copy result" },
+          ) {
+            Icon(
+              imageVector = Icons.Outlined.ContentCopy,
+              contentDescription = "Copy result",
+              tint = MaterialTheme.colorScheme.primary,
+            )
+          }
+          IconButton(
+            onClick = onShareClick,
+            modifier = Modifier.semantics { contentDescription = "Share result" },
+          ) {
+            Icon(
+              imageVector = Icons.Outlined.Share,
+              contentDescription = "Share result",
+              tint = MaterialTheme.colorScheme.primary,
+            )
+          }
+          if (state.memoryValue != null) {
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = WizhyTheme.colors.operatorKey,
+            ) {
+              Text(
+                text = "M ${state.memoryValue}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+              )
+            }
+          }
         }
         Text(
           text = state.expression.ifBlank { " " },
@@ -251,9 +330,30 @@ private fun CalculatorDisplayCard(
 }
 
 @Composable
+private fun MemoryRow(
+  hasMemory: Boolean,
+  onMc: () -> Unit,
+  onMr: () -> Unit,
+  onMPlus: () -> Unit,
+  onMMinus: () -> Unit,
+  onMs: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val gap = WizhyDimens.SpaceXs
+  Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+    SciKey("MC", onMc, Modifier.weight(1f), enabled = hasMemory)
+    SciKey("MR", onMr, Modifier.weight(1f), enabled = hasMemory)
+    SciKey("M+", onMPlus, Modifier.weight(1f))
+    SciKey("M−", onMMinus, Modifier.weight(1f))
+    SciKey("MS", onMs, Modifier.weight(1f))
+  }
+}
+
+@Composable
 private fun ScientificKeypad(
   angleMode: AngleMode,
   viewModel: CalculatorViewModel,
+  onTap: (() -> Unit) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val gap = WizhyDimens.SpaceXs
@@ -262,32 +362,32 @@ private fun ScientificKeypad(
     verticalArrangement = Arrangement.spacedBy(gap),
   ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-      SciKey("sin", { viewModel.onFunction("sin") }, Modifier.weight(1f))
-      SciKey("cos", { viewModel.onFunction("cos") }, Modifier.weight(1f))
-      SciKey("tan", { viewModel.onFunction("tan") }, Modifier.weight(1f))
-      SciKey("log", { viewModel.onFunction("log") }, Modifier.weight(1f))
-      SciKey("ln", { viewModel.onFunction("ln") }, Modifier.weight(1f))
+      SciKey("sin", { onTap { viewModel.onFunction("sin") } }, Modifier.weight(1f))
+      SciKey("cos", { onTap { viewModel.onFunction("cos") } }, Modifier.weight(1f))
+      SciKey("tan", { onTap { viewModel.onFunction("tan") } }, Modifier.weight(1f))
+      SciKey("log", { onTap { viewModel.onFunction("log") } }, Modifier.weight(1f))
+      SciKey("ln", { onTap { viewModel.onFunction("ln") } }, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-      SciKey("asin", { viewModel.onFunction("asin") }, Modifier.weight(1f))
-      SciKey("acos", { viewModel.onFunction("acos") }, Modifier.weight(1f))
-      SciKey("atan", { viewModel.onFunction("atan") }, Modifier.weight(1f))
-      SciKey("√x", { viewModel.onFunction("sqrt") }, Modifier.weight(1f))
-      SciKey("ⁿ√x", { viewModel.onFunction("root") }, Modifier.weight(1f))
+      SciKey("asin", { onTap { viewModel.onFunction("asin") } }, Modifier.weight(1f))
+      SciKey("acos", { onTap { viewModel.onFunction("acos") } }, Modifier.weight(1f))
+      SciKey("atan", { onTap { viewModel.onFunction("atan") } }, Modifier.weight(1f))
+      SciKey("√x", { onTap { viewModel.onFunction("sqrt") } }, Modifier.weight(1f))
+      SciKey("ⁿ√x", { onTap { viewModel.onFunction("root") } }, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-      SciKey("x²", viewModel::onPowerSquare, Modifier.weight(1f))
-      SciKey("xʸ", viewModel::onPowerY, Modifier.weight(1f))
-      SciKey("1/x", viewModel::onReciprocal, Modifier.weight(1f))
-      SciKey("x!", viewModel::onFactorial, Modifier.weight(1f))
-      SciKey("|x|", { viewModel.onFunction("abs") }, Modifier.weight(1f))
+      SciKey("x²", { onTap(viewModel::onPowerSquare) }, Modifier.weight(1f))
+      SciKey("xʸ", { onTap(viewModel::onPowerY) }, Modifier.weight(1f))
+      SciKey("1/x", { onTap(viewModel::onReciprocal) }, Modifier.weight(1f))
+      SciKey("x!", { onTap(viewModel::onFactorial) }, Modifier.weight(1f))
+      SciKey("|x|", { onTap { viewModel.onFunction("abs") } }, Modifier.weight(1f))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-      SciKey("π", { viewModel.onConstant("π") }, Modifier.weight(1f))
-      SciKey("e", { viewModel.onConstant("e") }, Modifier.weight(1f))
-      SciKey("EE", viewModel::onSciNotation, Modifier.weight(1f))
-      SciKey(",", viewModel::onComma, Modifier.weight(1f))
-      SciKey(angleMode.label, viewModel::onToggleAngleMode, Modifier.weight(1f))
+      SciKey("π", { onTap { viewModel.onConstant("π") } }, Modifier.weight(1f))
+      SciKey("e", { onTap { viewModel.onConstant("e") } }, Modifier.weight(1f))
+      SciKey("EE", { onTap(viewModel::onSciNotation) }, Modifier.weight(1f))
+      SciKey(",", { onTap(viewModel::onComma) }, Modifier.weight(1f))
+      SciKey(angleMode.label, { onTap(viewModel::onToggleAngleMode) }, Modifier.weight(1f))
     }
   }
 }
@@ -297,10 +397,12 @@ private fun SciKey(
   label: String,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
+  enabled: Boolean = true,
 ) {
   val extended = WizhyTheme.colors
   Button(
     onClick = onClick,
+    enabled = enabled,
     modifier = modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
     shape = RoundedCornerShape(12.dp),
     colors =
@@ -323,6 +425,7 @@ private fun SciKey(
 @Composable
 private fun CalculatorKeypad(
   viewModel: CalculatorViewModel,
+  onTap: (() -> Unit) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val keyGap = WizhyDimens.SpaceSm
@@ -336,28 +439,28 @@ private fun CalculatorKeypad(
     ) {
       CalculatorKeyButton(
         label = "(",
-        onClick = { viewModel.onParenthesis("(") },
+        onClick = { onTap { viewModel.onParenthesis("(") } },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "Open parenthesis",
         modifier = Modifier.weight(1f),
       )
       CalculatorKeyButton(
         label = ")",
-        onClick = { viewModel.onParenthesis(")") },
+        onClick = { onTap { viewModel.onParenthesis(")") } },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "Close parenthesis",
         modifier = Modifier.weight(1f),
       )
       CalculatorKeyButton(
         label = "±",
-        onClick = viewModel::onToggleSign,
+        onClick = { onTap(viewModel::onToggleSign) },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "Toggle sign",
         modifier = Modifier.weight(1f),
       )
       CalculatorKeyButton(
         label = "⌫",
-        onClick = viewModel::onBackspace,
+        onClick = { onTap(viewModel::onBackspace) },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "Backspace",
         modifier = Modifier.weight(1f),
@@ -370,21 +473,21 @@ private fun CalculatorKeypad(
     ) {
       CalculatorKeyButton(
         label = "AC",
-        onClick = viewModel::onClear,
+        onClick = { onTap(viewModel::onClear) },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "All clear",
         modifier = Modifier.weight(2f),
       )
       CalculatorKeyButton(
         label = "%",
-        onClick = viewModel::onPercent,
+        onClick = { onTap(viewModel::onPercent) },
         variant = KeyVariant.UTILITY,
         contentDescriptionText = "Percent",
         modifier = Modifier.weight(1f),
       )
       CalculatorKeyButton(
         label = "÷",
-        onClick = { viewModel.onOperator("÷") },
+        onClick = { onTap { viewModel.onOperator("÷") } },
         variant = KeyVariant.OPERATOR,
         contentDescriptionText = "Divide",
         modifier = Modifier.weight(1f),
@@ -398,14 +501,14 @@ private fun CalculatorKeypad(
       listOf("7", "8", "9").forEach { d ->
         CalculatorKeyButton(
           label = d,
-          onClick = { viewModel.onDigit(d) },
+          onClick = { onTap { viewModel.onDigit(d) } },
           variant = KeyVariant.NUMBER,
           modifier = Modifier.weight(1f),
         )
       }
       CalculatorKeyButton(
         label = "×",
-        onClick = { viewModel.onOperator("×") },
+        onClick = { onTap { viewModel.onOperator("×") } },
         variant = KeyVariant.OPERATOR,
         contentDescriptionText = "Multiply",
         modifier = Modifier.weight(1f),
@@ -419,14 +522,14 @@ private fun CalculatorKeypad(
       listOf("4", "5", "6").forEach { d ->
         CalculatorKeyButton(
           label = d,
-          onClick = { viewModel.onDigit(d) },
+          onClick = { onTap { viewModel.onDigit(d) } },
           variant = KeyVariant.NUMBER,
           modifier = Modifier.weight(1f),
         )
       }
       CalculatorKeyButton(
         label = "−",
-        onClick = { viewModel.onOperator("−") },
+        onClick = { onTap { viewModel.onOperator("−") } },
         variant = KeyVariant.OPERATOR,
         contentDescriptionText = "Subtract",
         modifier = Modifier.weight(1f),
@@ -440,14 +543,14 @@ private fun CalculatorKeypad(
       listOf("1", "2", "3").forEach { d ->
         CalculatorKeyButton(
           label = d,
-          onClick = { viewModel.onDigit(d) },
+          onClick = { onTap { viewModel.onDigit(d) } },
           variant = KeyVariant.NUMBER,
           modifier = Modifier.weight(1f),
         )
       }
       CalculatorKeyButton(
         label = "+",
-        onClick = { viewModel.onOperator("+") },
+        onClick = { onTap { viewModel.onOperator("+") } },
         variant = KeyVariant.OPERATOR,
         contentDescriptionText = "Add",
         modifier = Modifier.weight(1f),
@@ -460,20 +563,20 @@ private fun CalculatorKeypad(
     ) {
       CalculatorKeyButton(
         label = "0",
-        onClick = { viewModel.onDigit("0") },
+        onClick = { onTap { viewModel.onDigit("0") } },
         variant = KeyVariant.NUMBER,
         modifier = Modifier.weight(2f),
       )
       CalculatorKeyButton(
         label = ".",
-        onClick = viewModel::onDecimal,
+        onClick = { onTap(viewModel::onDecimal) },
         variant = KeyVariant.NUMBER,
         contentDescriptionText = "Decimal point",
         modifier = Modifier.weight(1f),
       )
       CalculatorKeyButton(
         label = "=",
-        onClick = viewModel::onEquals,
+        onClick = { onTap(viewModel::onEquals) },
         variant = KeyVariant.EQUALS,
         contentDescriptionText = "Equals",
         modifier = Modifier.weight(1f),
