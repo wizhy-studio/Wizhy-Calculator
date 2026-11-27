@@ -4,6 +4,45 @@ All notable changes to **Wizhy Calculator** are documented chronologically in th
 
 ---
 
+## [Phase 1] — 2026-11-27 — Design System and Application Foundation
+
+### Summary
+Implemented the approved Wizhy blue design system, Light/Dark/System theme support (defaulting to Light), locally bundled Inter typography, reusable UI components (`WizhyGlassCard`, `CalculatorKeyButton`, `EmptyStateView`, `WizhyScreenHeader`), adaptive 5-destination navigation shell (`Calculate`, `Convert`, `Tools`, `History`, `Settings`), and blue/white adaptive launcher icon resources.
+
+### Features Added
+- Approved Light & Dark blue palette and extended design tokens (`Color.kt`, `WizhyTokens.kt`).
+- `WizhyTheme` with `ThemeMode` (`LIGHT`, `DARK`, `SYSTEM`) without dynamic color override (`Theme.kt`).
+- Locally bundled static Inter TTF fonts (`app/src/main/res/font/inter_*.ttf`) and `WizhyTypography` (`Type.kt`).
+- Reusable components: `WizhyGlassCard`, `CalculatorKeyButton`, `EmptyStateView`, `WizhyScreenHeader`.
+- Adaptive 5-tab navigation (`WizhyDestination`, `WizhyAppShell` using `NavigationBar` on compact widths and `NavigationRail` on expanded widths with state preservation).
+- Foundation screens for all 5 tabs (`CalculatorFoundationScreen`, `ConverterFoundationScreen`, `ToolsFoundationScreen`, `HistoryFoundationScreen`, `SettingsFoundationScreen` with interactive theme selector).
+- Unit tests: `WizhyDesignSystemTest.kt`, `WizhyDestinationTest.kt`.
+- Documentation: `docs/DESIGN_SYSTEM.md`, `docs/UX_FLOW.md`.
+- Pre-modification backup under `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`.
+
+### Features Changed
+- Enabled `androidx.navigation.compose` in `app/build.gradle.kts`.
+- Updated `MainActivity.kt` to host `WizhyTheme` and `WizhyAppShell`.
+- Updated `ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `colors.xml`, `themes.xml`, and `AndroidManifest.xml` (`Theme.WizhyCalculator`).
+- Updated `README.md`, `KNOWN_ISSUES.md`, and `docs/EXECUTION_STATE.md`.
+
+### Bugs Fixed
+- None.
+
+### Tests Performed
+- Local Gradle build & test execution **NOT RUN** (Android SDK API 36 and Gradle 9.3.1 / `gradlew.bat` are not installed in the current Windows environment).
+
+### Build Status
+- **NOT VERIFIED LOCALLY** (pending Android SDK & Gradle toolchain setup).
+
+### Known Limitations
+- Local build and unit test execution blocked until Android SDK (API 36) and Gradle 9.3.1 are configured on this host.
+
+### Git Commit Reference
+- Branch: `main` (pushed in Phase 1 synchronization).
+
+---
+
 ## [Phase 0] — 2026-11-27 — Project Audit and Foundation
 
 ### Summary

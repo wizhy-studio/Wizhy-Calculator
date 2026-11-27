@@ -1,52 +1,88 @@
 package com.example.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme =
-  darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
-
-private val LightColorScheme =
+private val WizhyLightColorScheme =
   lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = WizhyLightPrimary,
     onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primaryContainer = WizhyLightOperator,
+    onPrimaryContainer = WizhyLightPrimary,
+    secondary = WizhyLightSecondary,
+    onSecondary = WizhyLightMainText,
+    secondaryContainer = WizhyLightSoftSurface,
+    onSecondaryContainer = WizhyLightMainText,
+    background = WizhyLightBackground,
+    onBackground = WizhyLightMainText,
+    surface = WizhyLightSurface,
+    onSurface = WizhyLightMainText,
+    surfaceVariant = WizhyLightSoftSurface,
+    onSurfaceVariant = WizhyLightSecondaryText,
+    outline = WizhyLightBorder,
+    error = WizhyLightError,
+    onError = Color.White,
   )
 
+private val WizhyDarkColorScheme =
+  darkColorScheme(
+    primary = WizhyDarkPrimary,
+    onPrimary = WizhyDarkBackground,
+    primaryContainer = WizhyDarkOperator,
+    onPrimaryContainer = WizhyDarkMainText,
+    secondary = WizhyDarkSecondary,
+    onSecondary = WizhyDarkBackground,
+    secondaryContainer = WizhyDarkElevatedSurface,
+    onSecondaryContainer = WizhyDarkMainText,
+    background = WizhyDarkBackground,
+    onBackground = WizhyDarkMainText,
+    surface = WizhyDarkSurface,
+    onSurface = WizhyDarkMainText,
+    surfaceVariant = WizhyDarkElevatedSurface,
+    onSurfaceVariant = WizhyDarkSecondaryText,
+    outline = WizhyDarkBorder,
+    error = WizhyDarkError,
+    onError = WizhyDarkBackground,
+  )
+
+/**
+ * Convenience accessor for Wizhy extended design tokens inside composables.
+ */
+object WizhyTheme {
+  val colors: WizhyExtendedColors
+    @Composable @ReadOnlyComposable get() = LocalWizhyColors.current
+}
+
+/**
+ * Root theme for Wizhy Calculator. Preserves the approved blue brand identity
+ * without Android dynamic color overrides.
+ */
 @Composable
-fun MyApplicationTheme(
-  darkTheme: Boolean = isSystemInDarkTheme(),
-  // Dynamic color is available on Android 12+
-  dynamicColor: Boolean = true,
+fun WizhyTheme(
+  themeMode: ThemeMode = ThemeMode.LIGHT,
   content: @Composable () -> Unit,
 ) {
-  val colorScheme =
-    when {
-      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-        val context = LocalContext.current
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-      }
-
-      darkTheme -> DarkColorScheme
-      else -> LightColorScheme
+  val useDarkTheme =
+    when (themeMode) {
+      ThemeMode.LIGHT -> false
+      ThemeMode.DARK -> true
+      ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
-  MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
+  val colorScheme = if (useDarkTheme) WizhyDarkColorScheme else WizhyLightColorScheme
+  val extendedColors = if (useDarkTheme) DarkWizhyExtendedColors else LightWizhyExtendedColors
+
+  CompositionLocalProvider(LocalWizhyColors provides extendedColors) {
+    MaterialTheme(
+      colorScheme = colorScheme,
+      typography = WizhyTypography,
+      content = content,
+    )
+  }
 }

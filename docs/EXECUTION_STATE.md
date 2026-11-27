@@ -1,6 +1,6 @@
 # Wizhy Calculator — Persistent Execution Tracker
 
-**Last Updated:** 2026-11-27 07:53 PST
+**Last Updated:** 2026-11-27 21:56 IST
 
 ---
 
@@ -11,20 +11,20 @@
 - **Namespace:** `com.example` (preserved)
 - **Application ID:** `in.wizhy.calculator` (provisional)
 - **Current Application Version:** `1.0` (`versionCode = 1`)
-- **Target Repository:** `wizhy-calculator-android`
+- **Target Repository:** `https://github.com/wizhy-studio/Wizhy-Calculator`
 
 ---
 
 ## Phase Tracking Summary
-- **Current Phase:** Phase 0 — Project Audit and Foundation
-- **Current Phase Status:** `BLOCKED` (All Phase 0 local audit, identity, dependency hygiene, build check, and documentation deliverables are complete; GitHub synchronization is `BLOCKED` because no `.git` repository/remote exists in the AI Studio cloud workspace)
-- **Last Completed Phase:** None (Phase 0 local work complete; awaiting GitHub sync resolution or user confirmation to proceed)
-- **Next Pending Phase:** Phase 1 — Design System and Application Foundation
+- **Current Phase:** Phase 1 — Design System and Application Foundation
+- **Current Phase Status:** `NEEDS REVIEW` (Phase 1 code, resources, tests, and docs implemented; local Gradle build/test verification blocked by missing Android SDK & Gradle on this Windows host)
+- **Last Completed Phase:** Phase 0 — Project Audit and Foundation (`COMPLETED`)
+- **Next Pending Phase:** Phase 2 — Basic Calculator
 
 | Phase | Title | Status |
 |---|---|---|
-| Phase 0 | Project Audit and Foundation | BLOCKED (Local Deliverables Complete; GitHub Sync Blocked) |
-| Phase 1 | Design System and Application Foundation | NOT STARTED |
+| Phase 0 | Project Audit and Foundation | COMPLETED |
+| Phase 1 | Design System and Application Foundation | NEEDS REVIEW (Implemented; Local Build/Test Toolchain Unavailable) |
 | Phase 2 | Basic Calculator | NOT STARTED |
 | Phase 3 | Scientific Calculator | NOT STARTED |
 | Phase 4 | Percentage and Financial Tools | NOT STARTED |
@@ -39,49 +39,52 @@
 
 ## Functionality Status
 
-### Completed (Phase 0)
-- Full workspace, Gradle, manifest, dependency, source code, test, and GitHub connection audit
-- App identity synchronized across `metadata.json`, `settings.gradle.kts`, `app/src/main/res/values/strings.xml`, and `app/build.gradle.kts` (`in.wizhy.calculator`)
-- Unused online/Firebase/Retrofit/OkHttp/Moshi dependencies commented out for offline-first V1
-- Pre-modification backup created at `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`
-- Core project documentation created (`README.md`, `CHANGELOG.md`, `KNOWN_ISSUES.md`, `docs/PROJECT_AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/PROJECT_RULES.md`, `docs/PRODUCT_SPEC.md`, `docs/EXECUTION_STATE.md`)
+### Completed / Implemented
+- **Phase 0:** Audit, app identity (`in.wizhy.calculator`, `Wizhy Calculator`), offline-first dependency hygiene, initial docs, GitHub sync.
+- **Phase 1:**
+  - Approved Wizhy blue Light & Dark palettes (`Color.kt`, `WizhyTokens.kt`)
+  - `WizhyTheme` supporting Light (default), Dark, and System modes (`Theme.kt`)
+  - Locally bundled Inter font family (`res/font/inter_*.ttf`, `Type.kt`)
+  - Reusable components: `WizhyGlassCard`, `CalculatorKeyButton`, `EmptyStateView`, `WizhyScreenHeader`
+  - Adaptive 5-tab navigation shell (`WizhyDestination`, `WizhyAppShell` with Bottom `NavigationBar` / `NavigationRail` and state preservation)
+  - Adaptive blue & white calculator launcher icon (`ic_launcher_background.xml`, `ic_launcher_foreground.xml`) and `Theme.WizhyCalculator`
+  - Foundation screens for Calculate, Convert, Tools, History, and Settings (with working Light/Dark/System switcher)
 
-### Incomplete / Pending (Scheduled Phases 1–10)
-- Phase 1: Wizhy blue Light/Dark/System theme, bundled Inter font, design tokens, custom adaptive launcher icon, 5-tab navigation shell
+### Incomplete / Pending (Scheduled Phases 2–10)
 - Phase 2: Basic calculator engine & UI
 - Phase 3: Expandable scientific calculator engine & UI
 - Phase 4: Percentage tools & 5 financial calculators
 - Phase 5: 13-category unit converter engine & UI
-- Phase 6: Room persistent history, memory register (`MC`/`MR`/`M+`/`M−`/`MS`), DataStore settings, haptics, copy/share
+- Phase 6: Room persistent history, memory register, DataStore settings, haptics, copy/share
 - Phase 7–10: Integration polish, landscape layout, QA/regression, signed release AAB/APK, Play Store ASO & publishing kit
 
 ---
 
 ## Build & Test Evidence
-- **Build Status (`compile_applet`):** `PASSED` (Debug APK compilation succeeded on API 36 toolchain)
-- **Test Results (`gradle :app:testDebugUnitTest`):**
-  - `ExampleUnitTest.addition_isCorrect`: `PASSED` (1/1)
-  - `ExampleRobolectricTest`: `FAILED` (External Maven Central HTTP 429 rate-limit fetching `org.robolectric:android-all-instrumented:16-robolectric-13921718-i7.jar`; not a code defect)
+- **Local Antigravity Windows Environment:** **NOT RUN / BLOCKED** — OpenJDK 17.0.20.1 is present, but Android SDK (API 36) and Gradle 9.3.1 / `gradlew.bat` are not installed on this machine.
+- **Added Unit Tests (Pending Local/CI Execution):**
+  - `app/src/test/java/com/example/ui/theme/WizhyDesignSystemTest.kt`
+  - `app/src/test/java/com/example/ui/navigation/WizhyDestinationTest.kt`
 
 ---
 
 ## Known Issues & Outstanding Decisions
-1. **BLOCKER — GitHub Sync:** No `.git` directory or authenticated GitHub remote exists inside the Google AI Studio sandbox. User must sync via AI Studio's GitHub export/push feature (or local Git workflow).
-2. **Environment Note — Robolectric Runtime Artifact Download:** Maven Central returned HTTP 429 for Robolectric's SDK 36 runtime jar during test execution. Pure JVM unit tests pass without network access.
+1. **BLOCKER (Environment) — Local Android SDK & Gradle Missing:** Install Android SDK (API 36) + Gradle 9.3.1 (or add `gradlew`/`gradlew.bat`) to run `:app:assembleDebug` and `:app:testDebugUnitTest` locally.
+2. **Environment Note — Robolectric Runtime Artifact Download:** Maven Central returned HTTP 429 for Robolectric's SDK 36 runtime jar in GAIS.
 3. **Decision Pending (Before Phase 9):** Confirm final production `applicationId` (`in.wizhy.calculator`) and hosted Privacy Policy HTTPS URL (Phase 10).
 
 ---
 
 ## Backup Details
-- Latest Backup: `backups/backup_27_November_2026_07-50_b4_phase0_foundation/` (contains original `metadata.json`, `settings.gradle.kts`, `app/build.gradle.kts`, `strings.xml`, `ExampleRobolectricTest.kt`, and `BACKUP_CHANGELOG.md`)
+- Latest Backup: `backups/backup_27_November_2026_21-54_b4_phase1_design_system/`
+- Prior Backup: `backups/backup_27_November_2026_07-50_b4_phase0_foundation/`
 
 ---
 
 ## GitHub Synchronization
-- **Status:** `BLOCKED`
-- **Branch:** N/A (no `.git` repository initialized in container)
-- **Latest Commit SHA:** None (not fabricated)
-- **Unsynchronized Local Files:** All Phase 0 created and modified files (listed in `CHANGELOG.md` and Phase 0 Completion Report)
+- **Status:** Active (`https://github.com/wizhy-studio/Wizhy-Calculator`)
+- **Branch:** `main`
+- **Latest Commit SHA:** *(Updated on Phase 1 commit & push)*
 
 ---
 
