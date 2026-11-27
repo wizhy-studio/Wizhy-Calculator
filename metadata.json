@@ -1,0 +1,6 @@
+{
+  "name": "Wizhy Calculator",
+  "description": "All-in-one offline Android calculator by Wizhy Studio featuring basic, scientific, percentage, financial calculators, 13-category unit converter, and persistent history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

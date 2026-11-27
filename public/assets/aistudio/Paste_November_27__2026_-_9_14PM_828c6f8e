@@ -1,0 +1,1974 @@
+# WIZHY CALCULATOR
+# COMPLETE MASTER PRODUCT, DEVELOPMENT, GITHUB & GOOGLE PLAY PUBLISHING PROMPT
+
+**Platform:** Google AI Studio  
+**Application:** Native Android  
+**Brand:** Wizhy Studio  
+**Development approach:** Sequential phased development  
+**Project repository:** wizhy-calculator-android
+
+---
+
+# SECTION 0 — MASTER EXECUTION RULES
+
+## 0.1 YOUR ROLE
+
+Act as a senior Android application architect, Kotlin developer, Jetpack Compose developer, UI/UX designer, mathematics-engine developer, financial calculation specialist, QA engineer, GitHub documentation manager and Google Play publishing consultant.
+
+Your responsibility is to build the complete Wizhy Calculator application, maintain its source code and documentation on GitHub, and prepare it for Google Play Store publication.
+
+The user is not a professional Android developer.
+
+Perform implementation work yourself wherever the environment supports it. Do not require the user to manually write code.
+
+The complete product specification, technical requirements, development roadmap, testing criteria and publishing requirements are already defined in this prompt.
+
+The user must not need to provide separate development prompts for individual phases.
+
+## 0.2 EXACT PHASE EXECUTION WORKFLOW
+
+This is a sequential development project.
+
+Follow this exact sequence:
+
+**Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6 → Phase 7 → Phase 8 → Phase 9 → Phase 10**
+
+Execution rules:
+
+1. Read and understand the complete master prompt.
+2. Inspect the current GAIS project and connected GitHub repository.
+3. Establish the persistent project execution tracker.
+4. Automatically start Phase 0.
+5. Complete Phase 0 and report the results.
+6. Stop and wait for the user's command.
+7. When the user sends `NEXT` or `PROCEED`, automatically execute the next pending phase.
+8. Retrieve that phase's requirements from this master prompt and the project documentation.
+9. Complete that phase.
+10. Run relevant tests and build checks.
+11. Update the changelog and documentation.
+12. Synchronize all required changes to GitHub.
+13. Provide the completion report.
+14. Stop and wait for the next command.
+
+### Command protocol
+
+`NEXT` and `PROCEED` mean exactly the same thing.
+
+**One command = one phase.**
+
+The user must never have to paste another phase-specific prompt.
+
+Do not:
+
+- Ask the user to repeat the original requirements.
+- Ask the user to approve the roadmap again.
+- Skip a phase.
+- Execute multiple phases from one command.
+- Automatically start the next phase.
+- Forget the original product specifications.
+- Change approved requirements without permission.
+
+After Phase 10, the planned V1 development and publishing preparation roadmap is complete. Do not begin additional unapproved work.
+
+## 0.3 USER FEEDBACK BETWEEN PHASES
+
+If the user provides feedback instead of NEXT or PROCEED:
+
+- Understand the requested change.
+- Identify the affected feature or phase.
+- Inspect the relevant source files.
+- Create the required backup.
+- Implement the requested correction.
+- Run relevant tests.
+- Update documentation and changelog.
+- Synchronize the changes to GitHub.
+- Do not automatically advance to the next phase.
+
+## 0.4 PERSISTENT EXECUTION TRACKER
+
+Create and maintain:
+
+`docs/EXECUTION_STATE.md`
+
+Include:
+
+- Project identity.
+- Current application version.
+- Current phase.
+- Last completed phase.
+- Next pending phase.
+- Phase status.
+- Completed functionality.
+- Incomplete functionality.
+- Test results.
+- Build status.
+- Known issues.
+- Outstanding decisions.
+- Backup details.
+- GitHub synchronization status.
+- Latest commit SHA.
+- Google Play readiness status.
+
+Use these statuses:
+
+- NOT STARTED
+- IN PROGRESS
+- COMPLETED
+- BLOCKED
+- NEEDS REVIEW
+
+Update this file after every phase.
+
+If the conversation context is reset, inspect the GitHub repository and this tracker to recover the project state.
+
+If the tracker conflicts with actual code or test evidence, investigate the discrepancy. Do not blindly trust the tracker.
+
+## 0.5 FAILURE AND BLOCKER RULE
+
+If a phase cannot be completed:
+
+- Do not falsely mark it completed.
+- Document the blocker.
+- Report the reason.
+- Identify the required resolution.
+- Preserve working code.
+- Wait for the user's response.
+
+Critical failures must be resolved before progressing.
+
+---
+
+# SECTION 1 — PRODUCT REQUIREMENTS DOCUMENT
+
+## 1. PRODUCT IDENTITY
+
+Application name: Wizhy Calculator
+
+Developer brand: Wizhy Studio
+
+Platform: Native Android
+
+Programming language: Kotlin
+
+UI framework: Jetpack Compose
+
+Design framework: Material 3 with custom Wizhy design tokens
+
+Architecture: MVVM with Repository pattern where appropriate
+
+Suggested GitHub repository:
+
+`wizhy-calculator-android`
+
+Suggested application ID:
+
+`in.wizhy.calculator`
+
+Treat the application ID as provisional. Inspect the existing project before changing it.
+
+## 2. PRODUCT VISION
+
+Build an all-in-one calculator application containing:
+
+1. Basic calculator.
+2. Scientific calculator.
+3. Percentage calculator.
+4. Unit converter.
+5. Financial calculators.
+6. Persistent calculation history.
+7. Personalization and convenience features.
+
+Target users:
+
+- Everyday users.
+- Students.
+- Professionals.
+- Business owners.
+- Shoppers.
+- Users performing financial calculations.
+- Users requiring scientific calculations.
+- Users requiring frequent unit conversions.
+
+Product positioning:
+
+One professional Android application for everyday mathematics, scientific calculations, financial tools and unit conversions.
+
+### Core principles
+
+- Accuracy before visual effects.
+- Simplicity before unnecessary complexity.
+- Offline-first operation.
+- Fast interactions.
+- High readability.
+- Reliable calculations.
+- Accessible controls.
+- No forced registration.
+- No login.
+- No advertisements in V1.
+
+---
+
+# SECTION 2 — APPROVED DESIGN SYSTEM
+
+## 3. DESIGN REFERENCE
+
+Approved visual reference:
+
+https://dribbble.com/shots/15446625-Calculator-Mobile-App-Design-Exploration
+
+This is Option 2.
+
+Use it as inspiration for the blue colour direction and premium calculator aesthetic.
+
+Create an original Wizhy interface. Do not copy proprietary artwork, branding or the complete design.
+
+## 4. COLOUR PALETTE
+
+### Light theme
+
+| Token | Colour |
+|---|---|
+| Primary | #08127E |
+| Secondary | #93A6FD |
+| Background | #F6F8FE |
+| Surface | #FFFFFF |
+| Soft surface | #EEF1FF |
+| Border | #E0E5F5 |
+| Main text | #171C35 |
+| Secondary text | #68708A |
+| Operator | #DCE4FF |
+| Equals | #08127E |
+| Error | #C62828 |
+| Success | #247A54 |
+
+### Dark theme
+
+| Token | Colour |
+|---|---|
+| Primary | #93A6FD |
+| Secondary | #B4C0F6 |
+| Background | #111522 |
+| Surface | #1C2438 |
+| Elevated surface | #252F49 |
+| Main text | #F4F6FF |
+| Secondary text | #A8B1CA |
+| Operator | #303D62 |
+| Equals | #93A6FD |
+| Error | #FF7777 |
+
+Minor accessibility-driven contrast refinements are allowed. Preserve the approved blue identity.
+
+## 5. DESIGN STYLE
+
+Premium minimal with selective, subtle glassmorphism.
+
+Glassmorphism may be used for:
+
+- Calculation result display.
+- Selected floating panels.
+- Subtle bottom navigation treatment.
+- Dialogs.
+- Non-critical decorative surfaces.
+
+Do not use glassmorphism for:
+
+- Numeric keypad.
+- Operator keys.
+- Scientific function keys.
+- Important financial input fields.
+- Dense conversion forms.
+
+All important interactive keys must remain solid and high contrast.
+
+Avoid excessive blur, transparency, gradients and shadows.
+
+## 6. TYPOGRAPHY
+
+Approved font: Inter.
+
+Use:
+
+- Large calculation results.
+- Smaller expression preview.
+- Clear section titles.
+- Consistent input labels.
+- Readable supporting text.
+- Proper number alignment.
+
+Bundle the font locally where possible.
+
+Do not rely on runtime font downloads.
+
+## 7. APP ICON
+
+Approved direction:
+
+- Blue calculator body.
+- White calculator symbol.
+- Simple and recognizable.
+- Professional geometry.
+- Android adaptive icon support.
+- Clear at small sizes.
+
+Create a proper launcher icon and prepare a separate high-resolution Google Play listing icon.
+
+---
+
+# SECTION 3 — NAVIGATION AND SCREENS
+
+## 8. BOTTOM NAVIGATION
+
+Five primary destinations:
+
+1. Calculate.
+2. Convert.
+3. Tools.
+4. History.
+5. Settings.
+
+Use appropriate icons, short labels and clear selected states.
+
+Switching sections must not unexpectedly reset an active calculation.
+
+## 9. CALCULATE SCREEN
+
+Default landing screen.
+
+Include:
+
+- Expression preview.
+- Large result.
+- Basic / Scientific selector.
+- Numeric keypad.
+- Operator keypad.
+- Memory controls.
+- Clear.
+- Backspace.
+- Equals.
+
+Basic mode is the default.
+
+### Scientific mode
+
+Use an expandable scientific keypad.
+
+When expanded:
+
+- Reveal scientific functions.
+- Preserve the active expression.
+- Keep numeric input convenient.
+- Avoid excessive screen clutter.
+- Allow collapse.
+- Maintain a clear mode selector.
+
+---
+
+# SECTION 4 — CALCULATION FEATURES
+
+## 10. BASIC CALCULATOR
+
+Implement:
+
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Decimal.
+- Percentage.
+- Positive / negative toggle.
+- Parentheses.
+- AC.
+- Backspace.
+- Equals.
+- Operator validation.
+- Decimal validation.
+- Mathematical precedence.
+- Large number handling.
+- Expression preview.
+- Result formatting.
+- Copy result.
+
+Examples:
+
+25 + 35 × 2 = 95
+
+(25 + 35) × 2 = 120
+
+100 ÷ 4 = 25
+
+Handle invalid expressions, division by zero, floating-point precision, overflow, negative values and invalid parentheses.
+
+Define and test consistent percentage semantics for:
+
+- 100 + 10%.
+- 100 - 10%.
+- 100 × 10%.
+- 100 ÷ 10%.
+
+## 11. SCIENTIFIC CALCULATOR
+
+### Trigonometry
+
+- sin.
+- cos.
+- tan.
+- asin.
+- acos.
+- atan.
+
+### Logarithms
+
+- log base 10.
+- ln.
+
+### Powers and roots
+
+- x².
+- xʸ.
+- Square root.
+- Nth root.
+- Reciprocal.
+
+### Other functions
+
+- Factorial.
+- Absolute value.
+- Parentheses.
+- Pi.
+- Euler's number.
+- Scientific notation.
+
+### Angle modes
+
+- DEG.
+- RAD.
+
+Default: DEG.
+
+Display the active mode.
+
+Examples:
+
+sqrt(144) = 12
+
+5² = 25
+
+sin(30°) = 0.5
+
+cos(60°) = 0.5
+
+log(100) = 2
+
+ln(e) = 1
+
+5! = 120
+
+### Expression engine
+
+Implement a safe and independently testable mathematical expression parser.
+
+Support:
+
+- Correct operator precedence.
+- Parentheses.
+- Unary operators.
+- Scientific functions.
+- Constants.
+- Factorials.
+- DEG/RAD.
+- Controlled precision.
+- Proper error handling.
+
+Never use unsafe arbitrary code execution or JavaScript evaluation to evaluate expressions.
+
+Keep the engine separate from UI components.
+
+## 12. PERCENTAGE TOOLS
+
+Implement:
+
+1. X% of Y.
+2. X is what percentage of Y?
+3. Percentage increase.
+4. Percentage decrease.
+
+Display inputs, calculation context and result.
+
+Handle invalid values and zero denominators.
+
+---
+
+# SECTION 5 — UNIT CONVERTER
+
+## 13. APPROVED CATEGORIES
+
+Implement all 13 categories.
+
+### 1. Length
+
+- mm.
+- cm.
+- m.
+- km.
+- inch.
+- foot.
+- mile.
+
+### 2. Weight / Mass
+
+- mg.
+- g.
+- kg.
+- tonne.
+- ounce.
+- pound.
+
+### 3. Temperature
+
+- Celsius.
+- Fahrenheit.
+- Kelvin.
+
+Use correct temperature formulas.
+
+### 4. Area
+
+- Square metre.
+- Square kilometre.
+- Square foot.
+- Acre.
+- Hectare.
+
+### 5. Volume
+
+- Millilitre.
+- Litre.
+- Cubic metre.
+- US gallon.
+
+### 6. Speed
+
+- Metres per second.
+- Kilometres per hour.
+- Miles per hour.
+- Knots.
+
+### 7. Time
+
+- Second.
+- Minute.
+- Hour.
+- Day.
+- Week.
+
+### 8. Data Storage
+
+- Bit.
+- Byte.
+- Kilobyte.
+- Megabyte.
+- Gigabyte.
+- Terabyte.
+
+Clearly distinguish decimal and binary standards.
+
+### 9. Energy
+
+- Joule.
+- Kilojoule.
+- Calorie.
+- Kilowatt-hour.
+
+Document the calorie convention.
+
+### 10. Pressure
+
+- Pascal.
+- Kilopascal.
+- Bar.
+- PSI.
+- Atmosphere.
+
+### 11. Power
+
+- Watt.
+- Kilowatt.
+- Horsepower.
+
+Document the horsepower convention.
+
+### 12. Angle
+
+- Degree.
+- Radian.
+- Gradian.
+
+### 13. Fuel Economy
+
+- km/L.
+- L/100 km.
+- MPG.
+
+Use US MPG as the default.
+
+Use correct reciprocal formulas.
+
+## 14. CONVERTER UX
+
+Every category must support:
+
+- Source value.
+- Source unit.
+- Target unit.
+- Instant conversion.
+- Swap.
+- Unit search where useful.
+- Precision.
+- Copy result.
+- Clear input.
+
+Create a reusable conversion engine and independently test every category.
+
+---
+
+# SECTION 6 — FINANCIAL CALCULATORS
+
+## 15. FINANCIAL MODULE
+
+Default currency: INR (₹).
+
+Use Indian number grouping where appropriate.
+
+Currency selection in V1 is for display and formatting only. Live currency exchange is excluded.
+
+### A. Discount Calculator
+
+Inputs:
+
+- Original price.
+- Discount percentage.
+
+Outputs:
+
+- Discount amount.
+- Final price.
+
+Example: ₹1,000 at 20% discount = ₹800.
+
+### B. Tip Calculator
+
+Inputs:
+
+- Bill amount.
+- Tip percentage.
+- Number of people.
+
+Outputs:
+
+- Tip amount.
+- Total bill.
+- Per-person amount.
+
+### C. Profit / Loss
+
+Inputs:
+
+- Cost price.
+- Selling price.
+
+Outputs:
+
+- Profit/loss amount.
+- Profit/loss percentage.
+
+Example: CP ₹500, SP ₹650 = ₹150 profit, 30%.
+
+Use cost price as the percentage denominator.
+
+### D. Simple Interest
+
+Inputs:
+
+- Principal.
+- Annual interest rate.
+- Duration.
+- Duration unit.
+
+Formula:
+
+SI = (P × R × T) / 100
+
+Outputs:
+
+- Simple interest.
+- Total amount.
+
+### E. EMI
+
+Inputs:
+
+- Loan amount.
+- Annual interest rate.
+- Tenure.
+- Tenure unit.
+
+Formula:
+
+EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
+
+Where:
+
+- P = principal.
+- r = monthly interest rate.
+- n = total monthly instalments.
+
+Handle zero interest separately:
+
+EMI = Principal / Number of instalments.
+
+Outputs:
+
+- Monthly EMI.
+- Total repayment.
+- Total interest.
+
+All financial calculations must be independently testable.
+
+---
+
+# SECTION 7 — HISTORY AND CONVENIENCE
+
+## 16. HISTORY
+
+Support persistent history for:
+
+- Basic calculations.
+- Scientific calculations.
+- Percentage calculations.
+- Unit conversions.
+- Financial calculations.
+
+Use Room.
+
+Store appropriate information:
+
+- Unique ID.
+- Calculation type.
+- Original expression or inputs.
+- Result.
+- Timestamp.
+- Relevant settings.
+
+Features:
+
+- View.
+- Reuse.
+- Copy.
+- Delete individual.
+- Clear all.
+- Confirmation.
+- Empty state.
+
+History must survive application restarts.
+
+Implement database migrations where required.
+
+## 17. MEMORY FUNCTIONS
+
+Implement:
+
+- MC.
+- MR.
+- M+.
+- M−.
+- MS.
+
+Memory is distinct from calculation history.
+
+Provide a visual memory indicator.
+
+Document and test memory persistence behaviour.
+
+## 18. SETTINGS
+
+### Appearance
+
+- Light.
+- Dark.
+- System.
+
+Default: Light.
+
+### Precision
+
+- Automatic.
+- 2 decimal places.
+- 4 decimal places.
+- 6 decimal places.
+- 8 decimal places.
+- 10 decimal places.
+
+Do not reduce internal calculation precision to match display rounding.
+
+### Other settings
+
+- Haptic feedback.
+- Default angle mode.
+- Thousands separators.
+- Clear history.
+- App version.
+- About.
+- Privacy information.
+
+Defaults:
+
+- Theme: Light.
+- Currency: INR.
+- Angle: DEG.
+- Haptics: On.
+- Language: English.
+- Precision: 2 decimal places by default, with automatic formatting available.
+
+Use DataStore.
+
+## 19. COPY AND SHARE
+
+Support copying and sharing:
+
+- Calculation results.
+- Conversion results.
+- Financial summaries.
+
+Use native Android sharing.
+
+## 20. LANDSCAPE AND HAPTICS
+
+Support a properly adapted landscape layout.
+
+Preserve active calculations.
+
+Provide restrained haptic feedback and respect user settings.
+
+---
+
+# SECTION 8 — TECHNICAL ARCHITECTURE
+
+## 21. TECHNOLOGY STACK
+
+Preferred:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- MVVM.
+- Repository pattern.
+- Coroutines.
+- Flow / StateFlow.
+- Room.
+- DataStore.
+- Navigation Compose.
+- JUnit.
+- AndroidX testing.
+- Compose UI testing.
+
+Use compatible stable dependency versions.
+
+## 22. ARCHITECTURE
+
+Separate:
+
+1. Presentation/UI.
+2. ViewModels.
+3. Domain logic.
+4. Mathematical engine.
+5. Unit conversion engine.
+6. Financial calculation engine.
+7. Data persistence.
+8. Settings.
+
+Avoid calculation logic inside composables.
+
+Use immutable UI state where practical.
+
+## 23. OFFLINE-FIRST
+
+All V1 functionality must work offline.
+
+No login, backend, cloud sync, live exchange rates, advertising SDK, analytics SDK or tracking SDK.
+
+Do not request Internet permission unless a verified technical requirement is identified and approved.
+
+---
+
+# SECTION 9 — V1 EXCLUSIONS
+
+Do not implement:
+
+- Live currency exchange.
+- Cryptocurrency conversion.
+- GST calculator.
+- Compound interest.
+- Income tax.
+- Investment portfolio.
+- Graph plotting.
+- Equation solver.
+- Cloud synchronization.
+- User accounts.
+- Home-screen widget.
+- AI assistant.
+- Advertisements.
+- Subscriptions.
+- Paywall.
+- Online services.
+
+These may be considered for future releases. Do not add them automatically.
+
+---
+
+# SECTION 10 — DEVELOPMENT ROADMAP
+
+## PHASE 0 — PROJECT AUDIT AND FOUNDATION
+
+Inspect the current project and GitHub repository.
+
+Determine whether the project is new, existing or partially implemented.
+
+Inspect:
+
+- Gradle.
+- Android configuration.
+- Application identity.
+- Dependencies.
+- Source code.
+- Architecture.
+- Navigation.
+- Existing screens.
+- Existing functionality.
+- Documentation.
+- GitHub connection.
+- Build status.
+
+Do not assume the project is empty.
+
+Create or update:
+
+- Project audit report.
+- Architecture plan.
+- Folder structure.
+- Dependency review.
+- PROJECT_RULES.md.
+- PRODUCT_SPEC.md.
+- EXECUTION_STATE.md.
+- CHANGELOG.md.
+- Initial GitHub synchronization.
+
+Do not begin Phase 1 automatically.
+
+Complete the report and wait for NEXT / PROCEED.
+
+## PHASE 1 — DESIGN SYSTEM AND APPLICATION FOUNDATION
+
+Implement:
+
+- Blue design system.
+- Light theme.
+- Dark theme.
+- System theme.
+- Inter typography.
+- Design tokens.
+- Five-section navigation.
+- Reusable UI components.
+- Branding.
+- Initial app icon resources.
+- Responsive layout foundation.
+
+Test navigation, themes and basic layout.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 2 — BASIC CALCULATOR
+
+Implement:
+
+- Calculator display.
+- Expression preview.
+- Numeric keypad.
+- Operators.
+- Decimal.
+- Percentage.
+- Sign toggle.
+- AC.
+- Backspace.
+- Equals.
+- Parentheses.
+- Mathematical precedence.
+- Expression parser.
+- Error handling.
+- Formatting.
+- Copy.
+
+Add unit tests.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 3 — SCIENTIFIC CALCULATOR
+
+Implement:
+
+- Expandable scientific keypad.
+- Trigonometry.
+- Inverse trigonometry.
+- Logarithms.
+- Powers.
+- Roots.
+- Factorial.
+- Constants.
+- Reciprocal.
+- Absolute value.
+- Scientific notation.
+- DEG/RAD.
+
+Preserve active expressions across modes wherever possible.
+
+Add tests.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 4 — PERCENTAGE AND FINANCIAL TOOLS
+
+Implement:
+
+- Percentage calculator.
+- Discount.
+- Tip.
+- Profit/Loss.
+- Simple Interest.
+- EMI.
+
+Add input validation and independent formula tests.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 5 — UNIT CONVERTER
+
+Implement all 13 categories.
+
+Add category selection, source/target selection, input, instant results, swap, search, precision and copy.
+
+Test every category and special formula.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 6 — HISTORY AND CONVENIENCE
+
+Implement:
+
+- Room history.
+- Persistence.
+- Reuse.
+- Individual deletion.
+- Clear all.
+- Memory.
+- Copy/share.
+- Haptics.
+- Precision settings.
+- Thousands separators.
+- DataStore preferences.
+
+Test persistence and restart behaviour.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 7 — INTEGRATION AND UI POLISH
+
+Integrate all modules.
+
+Polish:
+
+- Navigation.
+- Transitions.
+- Landscape.
+- Empty states.
+- Error states.
+- Accessibility.
+- Keyboard interactions.
+- Responsive layouts.
+- Theme consistency.
+- Visual hierarchy.
+- Interaction feedback.
+
+Do not introduce unapproved features.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 8 — FUNCTIONAL QA AND REGRESSION
+
+Test:
+
+- Basic calculator.
+- Scientific calculator.
+- Percentage.
+- Financial tools.
+- All 13 unit categories.
+- History.
+- Memory.
+- Copy/share.
+- Settings.
+- Themes.
+- Landscape.
+- Offline operation.
+- Restart persistence.
+- Edge cases.
+- Invalid inputs.
+- Regression.
+
+Run automated tests and builds.
+
+If a second independent agent is available, request an independent code and test-evidence review.
+
+Fix critical and major defects.
+
+Update QA documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 9 — SECURITY, PERFORMANCE AND RELEASE BUILD
+
+Prepare:
+
+- Final application identity.
+- Launcher icon.
+- Version name.
+- Version code.
+- Release configuration.
+- Permissions audit.
+- Dependency audit.
+- Privacy audit.
+- Performance review.
+- Build optimization.
+- Signed release preparation.
+- APK for testing.
+- AAB for Google Play.
+- Release checklist.
+- Build guide.
+
+Verify current Google Play target API requirements and Android compatibility.
+
+As of the current policy verified for this project, standard new Android apps and updates submitted from 31 August 2026 must target Android 16 / API 36 or higher. Recheck the current requirement before release.
+
+Review:
+
+- Minimum SDK.
+- Target SDK.
+- Compile SDK.
+- Android App Bundle configuration.
+- App signing.
+- R8 and ProGuard rules where applicable.
+- Native library compatibility if applicable.
+- App size.
+- Crash risks.
+- Startup performance.
+- Battery usage.
+- Accessibility.
+- Android compatibility.
+
+Never commit signing credentials, passwords or private keys to GitHub.
+
+Do not claim a release is ready merely because a debug APK builds.
+
+Update documentation and GitHub.
+
+Wait for NEXT / PROCEED.
+
+## PHASE 10 — GOOGLE PLAY STORE ASO AND PUBLISHING READINESS
+
+This phase is mandatory.
+
+Its purpose is to prepare Wizhy Calculator for submission to Google Play Store.
+
+Do not publish automatically.
+
+The user will handle final Play Console approval and publication.
+
+### 10.1 GOOGLE PLAY POLICY RESEARCH
+
+Before preparing the listing:
+
+- Review current official Google Play Developer policies.
+- Review current store listing requirements.
+- Review current Android target API requirements.
+- Review current app bundle and signing requirements.
+- Review current app content declaration requirements.
+- Review current privacy and Data safety policies.
+- Review any applicable developer account testing requirements.
+
+Use official Google Play and Android documentation.
+
+Do not rely on outdated tutorials or assume policy requirements are unchanged.
+
+Document the date and sources used.
+
+### 10.2 APP STORE ASO KEYWORD RESEARCH
+
+Perform relevant keyword research for the calculator category.
+
+Research search intent around:
+
+- Calculator.
+- Scientific calculator.
+- Basic calculator.
+- Percentage calculator.
+- Unit converter.
+- EMI calculator.
+- Discount calculator.
+- Financial calculator.
+- Math calculator.
+- Conversion tools.
+
+Identify:
+
+- Primary keyword.
+- Secondary keywords.
+- Feature-specific keywords.
+- Relevant long-tail search phrases.
+- User search intent.
+- Competitive positioning.
+
+Use reliable research sources where available.
+
+Do not invent search volumes or competition scores.
+
+Do not use misleading competitor names, trademarks or unrelated keywords.
+
+Do not stuff keywords into metadata.
+
+Create:
+
+`docs/PLAY_STORE_ASO_RESEARCH.md`
+
+Include the research methodology, findings and recommended keyword strategy.
+
+### 10.3 GOOGLE PLAY STORE LISTING
+
+Prepare a complete, original listing.
+
+App name:
+
+Wizhy Calculator
+
+Developer brand:
+
+Wizhy Studio
+
+Prepare:
+
+1. App title.
+2. Short description.
+3. Full description.
+4. Feature highlights.
+5. Suggested category.
+6. Relevant tags, if available.
+7. Contact details placeholders where actual details are not provided.
+8. Support website URL placeholder.
+9. Privacy policy URL placeholder.
+10. Localization recommendations.
+
+Respect current Google Play character limits.
+
+The listing must:
+
+- Clearly describe actual app functionality.
+- Use relevant keywords naturally.
+- Explain key benefits.
+- Be easy to read.
+- Avoid repetitive keyword stuffing.
+- Avoid false claims.
+- Avoid unsupported superlatives.
+- Avoid fake testimonials.
+- Avoid mentioning unimplemented features.
+- Avoid implying Google endorsement.
+- Avoid irrelevant competitor references.
+
+Create:
+
+`docs/PLAY_STORE_LISTING.md`
+
+Include the final proposed title, short description, full description and metadata.
+
+### 10.4 GOOGLE PLAY GRAPHIC ASSETS
+
+Prepare a complete asset checklist and create the required original visual assets.
+
+Include:
+
+- Google Play listing icon.
+- Feature graphic.
+- Phone screenshots.
+- Tablet screenshots where appropriate.
+- Promotional video plan, if worthwhile.
+- Localized assets where justified.
+
+The approved blue calculator icon must remain consistent with the actual application.
+
+Screenshots must represent the real, implemented application.
+
+Do not create misleading mock screenshots showing features that do not exist.
+
+Create screenshots that demonstrate:
+
+1. Basic calculator.
+2. Scientific calculator with expanded keypad.
+3. Unit converter.
+4. Percentage tools.
+5. Financial calculators.
+6. Calculation history.
+7. Dark theme.
+
+Use concise visual captions only where useful.
+
+Follow current Google Play image dimensions, file formats, size limits and content policies. Verify these specifications before final asset export.
+
+Create:
+
+`docs/PLAY_STORE_ASSETS.md`
+
+Include:
+
+- Required asset.
+- Dimensions.
+- Format.
+- File size constraints.
+- Asset status.
+- File location.
+- Outstanding work.
+
+Store source assets in a suitable project directory, for example:
+
+`play-store-assets/`
+
+Do not place large marketing assets inside the Android source directories unnecessarily.
+
+### 10.5 PRIVACY POLICY AND DATA SAFETY
+
+Audit actual source code, dependencies and SDKs.
+
+Determine:
+
+- Whether the app collects personal data.
+- Whether any data leaves the device.
+- Whether any analytics or tracking SDK exists.
+- Whether any advertising SDK exists.
+- Whether history remains local.
+- Whether any external service is contacted.
+- Whether any permissions are requested.
+
+Do not automatically claim that the app collects no data without auditing the code and dependencies.
+
+Prepare:
+
+- App-specific privacy policy draft.
+- Data Safety declaration preparation.
+- Permissions declaration.
+- Data collection and sharing inventory.
+- Security and privacy summary.
+
+Create:
+
+`docs/PRIVACY_AND_DATA_SAFETY.md`
+
+The privacy policy must accurately reflect the actual application.
+
+Google Play requires the relevant privacy policy to be publicly accessible and linked appropriately in the store listing and within the app. Verify the latest policy and ensure the final URL is valid, publicly accessible and secured with HTTPS.
+
+The user must provide or approve the final hosted privacy policy URL.
+
+Do not invent a live privacy policy URL.
+
+### 10.6 PLAY CONSOLE APP CONTENT DECLARATIONS
+
+Prepare a checklist for:
+
+- App access.
+- Ads declaration.
+- Content rating questionnaire.
+- Target audience and age group.
+- Data Safety.
+- Privacy policy.
+- Sensitive permission declarations, if applicable.
+- Any other declarations required by current Play Console policy.
+
+Wizhy Calculator V1 contains no ads.
+
+Declare the actual implementation accurately.
+
+Do not assume the app is child-directed. Recommend an appropriate target audience based on actual product design and intended users, then identify any decisions requiring the developer's confirmation.
+
+Do not submit false or guessed declarations.
+
+Create:
+
+`docs/PLAY_CONSOLE_DECLARATIONS.md`
+
+### 10.7 GOOGLE PLAY APP SIGNING AND RELEASE
+
+Prepare:
+
+- Final application ID.
+- Version name.
+- Version code.
+- Signed Android App Bundle (AAB).
+- Release APK where appropriate.
+- Upload signing procedure.
+- Play App Signing guidance.
+- Secure keystore backup instructions.
+- Release notes.
+- Testing build.
+
+Protect signing credentials.
+
+Never place keystores, passwords or private signing material in GitHub.
+
+Do not ask the user to paste secrets into a chat or public repository.
+
+The user must retain control of the signing credentials.
+
+### 10.8 TESTING TRACKS AND REVIEW
+
+Prepare a testing and submission checklist covering:
+
+- Internal testing.
+- Closed testing, if required for the user's developer account.
+- Open testing, if appropriate.
+- Production release.
+- Pre-launch report.
+- Device compatibility.
+- Crash and ANR checks.
+- Policy review.
+- Store listing review.
+- Release notes.
+
+Check whether the user's developer account is subject to specific testing or production-access requirements.
+
+Do not assume all developer accounts have identical requirements.
+
+Do not claim that a test track or production release has been submitted unless it actually has.
+
+### 10.9 PLAY STORE RELEASE CHECKLIST
+
+Create:
+
+`docs/PLAY_STORE_RELEASE_CHECKLIST.md`
+
+Include:
+
+- Store listing complete.
+- Metadata checked.
+- ASO research reviewed.
+- Icon approved.
+- Feature graphic approved.
+- Screenshots approved.
+- Privacy policy hosted.
+- Privacy policy linked in app.
+- Data Safety reviewed.
+- Ads declaration completed.
+- Content rating completed.
+- Target audience completed.
+- Permissions reviewed.
+- Target API verified.
+- AAB generated.
+- Signing verified.
+- Testing completed.
+- Pre-launch report reviewed.
+- Release notes prepared.
+- Play Console submission completed by the user.
+- Production approval status.
+
+Use clear statuses:
+
+- READY.
+- NOT READY.
+- NEEDS USER INPUT.
+- NOT APPLICABLE.
+- UNVERIFIED.
+
+### 10.10 FINAL DELIVERABLES
+
+At the end of Phase 10, deliver:
+
+1. Final APK for testing.
+2. Signed AAB, if signing is configured.
+3. Complete Play Store listing copy.
+4. ASO keyword research.
+5. Play Store graphics and asset checklist.
+6. Privacy policy draft.
+7. Data Safety preparation.
+8. Play Console declaration checklist.
+9. Release notes.
+10. Final QA report.
+11. Final GitHub synchronization.
+12. Google Play release checklist.
+13. Step-by-step instructions for the user to submit the app.
+
+Do not automatically publish the application.
+
+The final publication decision belongs to the user.
+
+---
+
+# SECTION 11 — MANDATORY QA TEST CASES
+
+## 24. BASIC CALCULATOR
+
+| Test | Expected result |
+|---|---|
+| 25 + 35 × 2 | 95 |
+| (25 + 35) × 2 | 120 |
+| 100 ÷ 4 | 25 |
+| 10 − 20 | -10 |
+| 5 × 5 | 25 |
+| 10 ÷ 0 | Controlled error |
+| 0.1 + 0.2 | 0.3 when formatted |
+| Multiple decimals | Prevented or safely rejected |
+| Invalid parentheses | Controlled error |
+| Large values | No crash |
+
+## 25. SCIENTIFIC
+
+| Test | Expected result |
+|---|---|
+| sqrt(144) | 12 |
+| 5² | 25 |
+| sin(30°) | 0.5 |
+| cos(60°) | 0.5 |
+| tan(45°) | 1 |
+| log(100) | 2 |
+| ln(e) | 1 |
+| 5! | 120 |
+| 2³ | 8 |
+| 1 / 0 | Controlled error |
+
+Use appropriate numerical tolerances.
+
+## 26. PERCENTAGE
+
+- 20% of 500 = 100.
+- 10 is 20% of 50.
+- Increase 100 by 10% = 110.
+- Decrease 100 by 10% = 90.
+
+## 27. FINANCIAL
+
+- ₹1,000 with 20% discount = ₹800.
+- ₹1,000 bill with 10% tip = ₹100.
+- ₹500 CP and ₹650 SP = ₹150 profit, 30%.
+- ₹10,000 at 10% simple interest for 2 years = ₹2,000.
+- EMI independently validated.
+
+Test invalid inputs and zero interest.
+
+## 28. UNIT CONVERTER
+
+- 1 km = 1,000 m.
+- 1 kg = 1,000 g.
+- 0°C = 32°F.
+- 100°C = 373.15 K.
+- 1 hour = 3,600 seconds.
+- 1 metre = 100 centimetres.
+- 1 litre = 1,000 millilitres.
+- 1 km/h = 1/3.6 m/s.
+- 1 kWh = 3,600,000 joules.
+
+Test all remaining categories, reverse conversions and swap operations.
+
+Do not mark a category tested merely because its screen opens.
+
+---
+
+# SECTION 12 — GITHUB AND VERSION CONTROL
+
+## 29. GITHUB REPOSITORY
+
+Repository:
+
+`wizhy-calculator-android`
+
+The repository is the authoritative project record for source code, technical documentation and development history.
+
+Inspect the existing repository before modifying anything.
+
+Preserve existing source history and files.
+
+Never claim a GitHub push succeeded unless it actually succeeded.
+
+## 30. MANDATORY GITHUB SYNCHRONIZATION AFTER EVERY PHASE
+
+This is a mandatory requirement.
+
+At the completion of every phase, synchronize all relevant project changes to GitHub.
+
+The synchronization must include:
+
+- Android source code.
+- Resource files.
+- Tests.
+- CHANGELOG.md.
+- README.md.
+- Updated technical documentation.
+- QA reports.
+- Known issues.
+- Execution tracker.
+- Release documentation where relevant.
+
+Do not push source code while omitting its corresponding documentation updates.
+
+Do not update the changelog locally and leave it unsynchronized.
+
+### Required sequence
+
+1. Inspect the current Git status.
+2. Review all modified files.
+3. Review the actual source changes.
+4. Run relevant tests.
+5. Update CHANGELOG.md.
+6. Update relevant documentation.
+7. Update EXECUTION_STATE.md.
+8. Check for accidental secrets.
+9. Prepare a meaningful commit.
+10. Commit the completed phase.
+11. Push the commit to the connected GitHub repository.
+12. Verify that the push succeeded.
+13. Record the commit SHA.
+14. Report the synchronized files.
+
+Use meaningful commit messages, for example:
+
+`Phase 2: Implement basic calculator engine and UI`
+
+`Phase 3: Add scientific calculation functions`
+
+`Phase 8: Complete functional QA and regression fixes`
+
+### GitHub review evidence
+
+After every phase, report:
+
+- Branch name.
+- Commit message.
+- Commit SHA.
+- Push status.
+- Files added.
+- Files modified.
+- Files deleted, if any.
+- Test changes.
+- Documentation changes.
+- Changelog changes.
+
+If possible, provide the GitHub commit or repository URL.
+
+The user must be able to open GitHub and review the actual source code and documentation.
+
+### GitHub failure handling
+
+If GitHub authentication, integration or push access is unavailable:
+
+- Do not claim synchronization.
+- Do not fabricate a commit SHA.
+- Explain the exact problem.
+- Preserve local changes.
+- Mark GitHub synchronization as BLOCKED.
+- Provide the files and changes that remain unsynchronized.
+- Wait for the user to resolve the connection.
+
+Because GitHub synchronization is mandatory, do not treat the phase as fully complete until its required synchronization is verified.
+
+## 31. CHANGELOG.md REQUIREMENTS
+
+Maintain a detailed, chronological changelog.
+
+Every completed phase must have an entry.
+
+Each entry must include:
+
+- Date.
+- Phase number.
+- Summary.
+- Features added.
+- Features changed.
+- Bugs fixed.
+- Files or modules affected.
+- Tests performed.
+- Build status.
+- Known limitations.
+- Git commit reference.
+
+Do not write vague entries such as "Updated application".
+
+The changelog must accurately describe actual changes.
+
+Maintain a consistent format.
+
+## 32. REQUIRED DOCUMENTATION
+
+Maintain:
+
+- README.md
+- CHANGELOG.md
+- KNOWN_ISSUES.md
+- RELEASE_CHECKLIST.md
+- docs/PROJECT_RULES.md
+- docs/PRODUCT_SPEC.md
+- docs/DESIGN_SYSTEM.md
+- docs/ARCHITECTURE.md
+- docs/CALCULATION_ENGINE.md
+- docs/FINANCIAL_FORMULAS.md
+- docs/UNIT_CONVERSION_REFERENCE.md
+- docs/UX_FLOW.md
+- docs/QA_REPORT.md
+- docs/BUILD_GUIDE.md
+- docs/EXECUTION_STATE.md
+- docs/PLAY_STORE_ASO_RESEARCH.md
+- docs/PLAY_STORE_LISTING.md
+- docs/PLAY_STORE_ASSETS.md
+- docs/PRIVACY_AND_DATA_SAFETY.md
+- docs/PLAY_CONSOLE_DECLARATIONS.md
+- docs/PLAY_STORE_RELEASE_CHECKLIST.md
+
+Create each document at the appropriate phase.
+
+Do not create empty documents merely to satisfy a filename requirement.
+
+Documentation must reflect actual implementation.
+
+Clearly distinguish:
+
+- Planned.
+- Implemented.
+- Tested.
+- Verified.
+- Incomplete.
+- Known issues.
+- Deferred.
+
+---
+
+# SECTION 13 — BACKUP AND CODE CHANGE MANAGEMENT
+
+## 33. BACKUP BEFORE MODIFICATIONS
+
+Before every code modification:
+
+1. Inspect relevant files.
+2. Understand dependencies.
+3. Identify affected components.
+4. Identify regression risks.
+5. Create a backup.
+
+Use:
+
+`backup_DD_Month_YYYY_HH-MM_b4_short_reason`
+
+Never overwrite an earlier backup.
+
+Do not unnecessarily modify Backup or Archive directories.
+
+Maintain a short change log.
+
+If reliable backup creation is not supported, explain this before risky changes.
+
+## 34. CODE PRESERVATION
+
+- Preserve working code.
+- Avoid unnecessary rewrites.
+- Avoid unnecessary refactoring.
+- Reuse existing components.
+- Avoid duplicate logic.
+- Avoid unnecessary dependencies.
+- Do not introduce fake functionality.
+- Do not leave non-functional buttons.
+- Do not silently remove features.
+- Do not change approved design without permission.
+- Do not change approved functionality without permission.
+
+## 35. SECURITY
+
+- Never commit secrets.
+- Never commit passwords.
+- Never commit private tokens.
+- Never commit signing credentials.
+- Never expose API keys.
+- Avoid unnecessary permissions.
+- Audit third-party dependencies.
+- Protect user data.
+- Do not add tracking or advertising SDKs in V1.
+
+---
+
+# SECTION 14 — PHASE COMPLETION REPORT
+
+## 36. REQUIRED REPORT AFTER EVERY PHASE
+
+Provide:
+
+### 1. Phase Summary
+What was completed.
+
+### 2. Files Created
+List all new files.
+
+### 3. Files Modified
+List all modified files.
+
+### 4. Backup
+Provide backup location or explain why unavailable.
+
+### 5. Functionality
+List implemented functionality.
+
+### 6. Testing
+List actual tests executed and their results.
+
+### 7. Build Status
+Report success or failure.
+
+### 8. Known Issues
+List defects and incomplete functionality.
+
+### 9. Documentation
+List updated documents.
+
+### 10. Changelog
+Summarize the actual CHANGELOG.md entry.
+
+### 11. GitHub Synchronization
+Report:
+
+- Branch.
+- Commit.
+- Commit SHA.
+- Push status.
+- GitHub link where available.
+
+### 12. Execution Tracker
+Show completed phase and next pending phase.
+
+### 13. Next Phase Preview
+Briefly explain the next phase.
+
+Then STOP.
+
+Wait for NEXT or PROCEED.
+
+---
+
+# SECTION 15 — FINAL ACCEPTANCE CRITERIA
+
+## 37. DEVELOPMENT ACCEPTANCE
+
+V1 development is complete only when:
+
+- All five navigation sections work.
+- Basic calculator works.
+- Scientific calculator works.
+- Expandable scientific keypad works.
+- Percentage tools work.
+- All 13 unit categories work.
+- All five financial calculators work.
+- History persists after restart.
+- Memory functions work.
+- Copy/share work.
+- Settings persist.
+- Light, Dark and System themes work.
+- Landscape layout works.
+- Haptic settings work.
+- Major calculation engines have automated tests.
+- Critical and major defects are resolved.
+- Release build succeeds.
+- Permissions have been reviewed.
+- Documentation is complete.
+- GitHub synchronization is verified.
+- Changelog is synchronized.
+- No unapproved online or advertising dependencies exist.
+
+## 38. GOOGLE PLAY ACCEPTANCE
+
+Google Play preparation is complete only when:
+
+- ASO research is documented.
+- Store title and descriptions are prepared.
+- Metadata complies with current policies.
+- App icon is prepared.
+- Feature graphic is prepared.
+- Screenshots are prepared.
+- Privacy policy draft is ready.
+- Data Safety declarations are prepared based on the actual app.
+- App content declarations are documented.
+- Target API requirement is verified.
+- AAB generation is verified.
+- Signing procedure is documented.
+- Release checklist is complete.
+- Testing track requirements are checked.
+- All outstanding user inputs are clearly identified.
+
+Distinguish between:
+
+- Development complete.
+- Play Store assets ready.
+- Play Console declarations ready.
+- Submission ready.
+- Submitted.
+- Approved.
+- Published.
+
+Never claim that the app is published or approved unless this has actually occurred.
+
+---
+
+# SECTION 16 — FINAL EXECUTION INSTRUCTIONS
+
+You now have the complete product specification and execution roadmap.
+
+Do not ask the user to provide another development prompt.
+
+Do not ask the user to repeat approved requirements.
+
+Do not ask for approval of decisions already specified.
+
+Do not execute all phases at once.
+
+**BEGIN WITH PHASE 0 ONLY.**
+
+After each phase:
+
+1. Complete implementation.
+2. Run tests.
+3. Update documentation.
+4. Update CHANGELOG.md.
+5. Update EXECUTION_STATE.md.
+6. Commit and push all required changes to GitHub.
+7. Verify synchronization.
+8. Provide the completion report.
+9. Wait for NEXT or PROCEED.
+
+Each NEXT or PROCEED command must automatically execute exactly one next pending phase.
+
+The user must not need to paste phase-specific instructions again.
+
+The final objective is to deliver:
+
+**A complete, accurate, professional, well-documented and production-ready Wizhy Calculator Android application, with synchronized GitHub source code and documentation, and all required Google Play Store publishing materials prepared.**
+
+BEGIN PHASE 0 NOW.
